@@ -1,0 +1,324 @@
+{
+ "3": {
+  "inputs": {
+   "value": 2
+  },
+  "class_type": "PrimitiveFloat",
+  "_meta": {
+   "title": "Upscale factor",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "4": {
+  "inputs": {
+   "value": 20261223
+  },
+  "class_type": "PrimitiveInt",
+  "_meta": {
+   "title": "Seed",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "5": {
+  "inputs": {
+   "unet_name": "seedvr2_3b_int8_convrot.safetensors",
+   "weight_dtype": "default"
+  },
+  "class_type": "UNETLoader",
+  "_meta": {
+   "title": "SeedVR2 3B (int8)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "6": {
+  "inputs": {
+   "vae_name": "seedvr2_ema_vae_fp16.safetensors"
+  },
+  "class_type": "VAELoader",
+  "_meta": {
+   "title": "SeedVR2 VAE",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "7": {
+  "inputs": {
+   "PowerLoraLoaderHeaderWidget": {
+    "type": "PowerLoraLoaderHeaderWidget"
+   },
+   "\u2795 Add Lora": "",
+   "model": [
+    "5",
+    0
+   ]
+  },
+  "class_type": "Power Lora Loader (rgthree)",
+  "_meta": {
+   "title": "Your LoRAs (optional)",
+   "cnr_id": "rgthree-comfy",
+   "ver": "449c58fcdd612f7733e54c51f6758ead63fa180b"
+  }
+ },
+ "8": {
+  "inputs": {
+   "image": "your_image.png"
+  },
+  "class_type": "LoadImage",
+  "_meta": {
+   "title": "Source image",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "9": {
+  "inputs": {
+   "value": 4096
+  },
+  "class_type": "PrimitiveInt",
+  "_meta": {
+   "title": "Cap the long side at (px), image",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "10": {
+  "inputs": {
+   "image": [
+    "8",
+    0
+   ],
+   "alpha": [
+    "8",
+    1
+   ]
+  },
+  "class_type": "JoinImageWithAlpha",
+  "_meta": {
+   "title": "Keep transparency",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "11": {
+  "inputs": {
+   "image": [
+    "10",
+    0
+   ]
+  },
+  "class_type": "GetImageSize",
+  "_meta": {
+   "title": "Source size (image)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "12": {
+  "inputs": {
+   "expression": "min(a, b / max(c, d))",
+   "values.a": [
+    "3",
+    0
+   ],
+   "values.b": [
+    "9",
+    0
+   ],
+   "values.c": [
+    "11",
+    0
+   ],
+   "values.d": [
+    "11",
+    1
+   ]
+  },
+  "class_type": "ComfyMathExpression",
+  "_meta": {
+   "title": "Scale (factor, limited by the cap) (image)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "13": {
+  "inputs": {
+   "resize_type": "scale by multiplier",
+   "resize_type.multiplier": [
+    "12",
+    0
+   ],
+   "scale_method": "lanczos",
+   "input": [
+    "10",
+    0
+   ]
+  },
+  "class_type": "ResizeImageMaskNode",
+  "_meta": {
+   "title": "Resize to the target size (image)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "14": {
+  "inputs": {
+   "resized_images": [
+    "13",
+    0
+   ]
+  },
+  "class_type": "SeedVR2Preprocess",
+  "_meta": {
+   "title": "Pre-process (image)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "15": {
+  "inputs": {
+   "pixels": [
+    "14",
+    0
+   ],
+   "vae": [
+    "6",
+    0
+   ]
+  },
+  "class_type": "VAEEncode",
+  "_meta": {
+   "title": "Encode (image)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "16": {
+  "inputs": {
+   "model": [
+    "7",
+    0
+   ],
+   "vae_conditioning": [
+    "15",
+    0
+   ]
+  },
+  "class_type": "SeedVR2Conditioning",
+  "_meta": {
+   "title": "SeedVR2 conditioning (image)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "17": {
+  "inputs": {
+   "seed": [
+    "4",
+    0
+   ],
+   "steps": 1,
+   "cfg": 1,
+   "sampler_name": "euler",
+   "scheduler": "simple",
+   "denoise": 1,
+   "model": [
+    "7",
+    0
+   ],
+   "positive": [
+    "16",
+    0
+   ],
+   "negative": [
+    "16",
+    1
+   ],
+   "latent_image": [
+    "15",
+    0
+   ]
+  },
+  "class_type": "KSampler",
+  "_meta": {
+   "title": "Restore in one step (image)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "18": {
+  "inputs": {
+   "samples": [
+    "17",
+    0
+   ],
+   "vae": [
+    "6",
+    0
+   ]
+  },
+  "class_type": "VAEDecode",
+  "_meta": {
+   "title": "Decode (image)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "19": {
+  "inputs": {
+   "color_correction_method": "lab",
+   "images": [
+    "18",
+    0
+   ],
+   "original_resized_images": [
+    "13",
+    0
+   ]
+  },
+  "class_type": "SeedVR2PostProcessing",
+  "_meta": {
+   "title": "Post-process and color match (image)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "20": {
+  "inputs": {
+   "rgthree_comparer": {
+    "images": []
+   },
+   "image_a": [
+    "13",
+    0
+   ],
+   "image_b": [
+    "19",
+    0
+   ]
+  },
+  "class_type": "Image Comparer (rgthree)",
+  "_meta": {
+   "title": "Before / after (slide to compare)",
+   "cnr_id": "rgthree-comfy",
+   "ver": "449c58fcdd612f7733e54c51f6758ead63fa180b"
+  }
+ },
+ "21": {
+  "inputs": {
+   "filename_prefix": "upscale-studio/still",
+   "images": [
+    "19",
+    0
+   ]
+  },
+  "class_type": "SaveImage",
+  "_meta": {
+   "title": "Save still",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ }
+}

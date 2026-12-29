@@ -1,0 +1,3029 @@
+{
+ "id": "8b3040a6-ec76-4ef6-a20c-f34730c3ddbf",
+ "revision": 0,
+ "last_node_id": 45,
+ "last_link_id": 53,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "MarkdownNote",
+   "pos": [
+    -560,
+    0
+   ],
+   "size": [
+    500,
+    940
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "properties": {
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "version": "7.8",
+     "input_ue_unconnectable": {}
+    }
+   },
+   "inputs": [],
+   "outputs": [],
+   "title": "Read me",
+   "widgets_values": [
+    "# Shot Coverage\n\nGive it one frame and a line about the scene. It returns nine shots of that moment (wide, medium, close-up, insert, over the shoulder, low angle, overhead, dutch, profile) and a contact sheet.\n\n## Use it\n1. **Source frame**: the image that defines the character, location and light.\n2. **Scene**: one or two sentences about what is happening in your frame, naming each important prop once (\"a red mug of coffee\"). The default suits any frame, but a prop it does not name can come back doubled. The scene text outranks the picture: name another place or more people and that is what you get.\n3. Run. Nine stills save one by one, then the contact sheet.\n\n## Change the coverage\nEach shot is one text box in **Shot list**. Rewrite a box to change that shot. Blank a box out of the list by disconnecting it from **Shot list**, or wire in a tenth.\n\nEvery brief is used twice: at the top, and again as the last line after the rules and the scene. Without the repeat the tilt and the cut-in lost to the picture.\n\n**Continuity rules** is added to every shot. It is what keeps the face, wardrobe, location and grade the same across the set, and what tells the model to advance the action instead of re-rendering the source.\n\n## Outputs\n- `output/shot-coverage/shot_00001` onward, in list order.\n- `output/shot-coverage/contact_sheet`.\n\n## How it runs\nThe nine briefs are encoded in one pass, then one sampler sits inside ComfyUI's core loop and runs once per brief. Each pass gets its own seed (**Base seed** plus the shot number). Nothing between **Start loop** and **End loop** can be a preview or save node, so the saves come after.\n\n## Built for 16 GB\nQwen-Image-Edit 2511 fp8 with the 4-step Lightning LoRA. Shots run one after another, so peak memory is one sample.\n"
+   ],
+   "widgets_values_named": {
+    "text": "# Shot Coverage\n\nGive it one frame and a line about the scene. It returns nine shots of that moment (wide, medium, close-up, insert, over the shoulder, low angle, overhead, dutch, profile) and a contact sheet.\n\n## Use it\n1. **Source frame**: the image that defines the character, location and light.\n2. **Scene**: one or two sentences about what is happening in your frame, naming each important prop once (\"a red mug of coffee\"). The default suits any frame, but a prop it does not name can come back doubled. The scene text outranks the picture: name another place or more people and that is what you get.\n3. Run. Nine stills save one by one, then the contact sheet.\n\n## Change the coverage\nEach shot is one text box in **Shot list**. Rewrite a box to change that shot. Blank a box out of the list by disconnecting it from **Shot list**, or wire in a tenth.\n\nEvery brief is used twice: at the top, and again as the last line after the rules and the scene. Without the repeat the tilt and the cut-in lost to the picture.\n\n**Continuity rules** is added to every shot. It is what keeps the face, wardrobe, location and grade the same across the set, and what tells the model to advance the action instead of re-rendering the source.\n\n## Outputs\n- `output/shot-coverage/shot_00001` onward, in list order.\n- `output/shot-coverage/contact_sheet`.\n\n## How it runs\nThe nine briefs are encoded in one pass, then one sampler sits inside ComfyUI's core loop and runs once per brief. Each pass gets its own seed (**Base seed** plus the shot number). Nothing between **Start loop** and **End loop** can be a preview or save node, so the saves come after.\n\n## Built for 16 GB\nQwen-Image-Edit 2511 fp8 with the 4-step Lightning LoRA. Shots run one after another, so peak memory is one sample.\n"
+   },
+   "color": "#432",
+   "bgcolor": "#653"
+  },
+  {
+   "id": 2,
+   "type": "LoadImage",
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    420,
+    440
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.49.3",
+    "Node name for S&R": "LoadImage",
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "version": "7.8",
+     "input_ue_unconnectable": {}
+    }
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      17
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": null
+    }
+   ],
+   "title": "Source frame",
+   "widgets_values": [
+    "your_image.png",
+    "image"
+   ],
+   "widgets_values_named": {
+    "image": "your_image.png",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 3,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    0,
+    484
+   ],
+   "size": [
+    420,
+    170
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.49.3",
+    "Node name for S&R": "PrimitiveStringMultiline",
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "version": "7.8",
+     "input_ue_unconnectable": {}
+    }
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      11
+     ]
+    }
+   ],
+   "title": "Scene (what is happening)",
+   "widgets_values": [
+    "The person in the source frame stays where they are and carries on with what they are doing."
+   ],
+   "widgets_values_named": {
+    "value": "The person in the source frame stays where they are and carries on with what they are doing."
+   }
+  },
+  {
+   "id": 4,
+   "type": "PrimitiveFloat",
+   "pos": [
+    0,
+    698
+   ],
+   "size": [
+    420,
+    90
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.49.3",
+    "Node name for S&R": "PrimitiveFloat",
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "version": "7.8",
+     "input_ue_unconnectable": {}
+    }
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "FLOAT",
+     "type": "FLOAT",
+     "links": [
+      18
+     ]
+    }
+   ],
+   "title": "Megapixels",
+   "widgets_values": [
+    1
+   ],
+   "widgets_values_named": {
+    "value": 1
+   }
+  },
+  {
+   "id": 5,
+   "type": "PrimitiveInt",
+   "pos": [
+    0,
+    832
+   ],
+   "size": [
+    420,
+    116
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.49.3",
+    "Node name for S&R": "PrimitiveInt",
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "version": "7.8",
+     "input_ue_unconnectable": {}
+    }
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "INT",
+     "type": "INT",
+     "links": [
+      35
+     ]
+    }
+   ],
+   "title": "Base seed",
+   "widgets_values": [
+    1,
+    "fixed"
+   ],
+   "widgets_values_named": {
+    "value": 1,
+    "control_after_generate": "fixed"
+   }
+  },
+  {
+   "id": 6,
+   "type": "PrimitiveInt",
+   "pos": [
+    0,
+    992
+   ],
+   "size": [
+    420,
+    116
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.49.3",
+    "Node name for S&R": "PrimitiveInt",
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "version": "7.8",
+     "input_ue_unconnectable": {}
+    }
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "INT",
+     "type": "INT",
+     "links": [
+      51
+     ]
+    }
+   ],
+   "title": "Contact sheet columns",
+   "widgets_values": [
+    3,
+    "fixed"
+   ],
+   "widgets_values_named": {
+    "value": 3,
+    "control_after_generate": "fixed"
+   }
+  },
+  {
+   "id": 7,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    530,
+    0
+   ],
+   "size": [
+    380,
+    150
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.49.3",
+    "Node name for S&R": "PrimitiveStringMultiline",
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "version": "7.8",
+     "input_ue_unconnectable": {}
+    }
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      1
+     ]
+    }
+   ],
+   "title": "Shot 1: wide",
+   "widgets_values": [
+    "NEXT SHOT - WIDE: a WIDE ESTABLISHING SHOT from across the room. The full environment is visible and the subject is small in the frame."
+   ],
+   "widgets_values_named": {
+    "value": "NEXT SHOT - WIDE: a WIDE ESTABLISHING SHOT from across the room. The full environment is visible and the subject is small in the frame."
+   }
+  },
+  {
+   "id": 8,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    530,
+    194
+   ],
+   "size": [
+    380,
+    150
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.49.3",
+    "Node name for S&R": "PrimitiveStringMultiline",
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "version": "7.8",
+     "input_ue_unconnectable": {}
+    }
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      2
+     ]
+    }
+   ],
+   "title": "Shot 2: medium",
+   "widgets_values": [
+    "NEXT SHOT - MEDIUM: a MEDIUM SHOT of the main subject from the waist up, mid-action."
+   ],
+   "widgets_values_named": {
+    "value": "NEXT SHOT - MEDIUM: a MEDIUM SHOT of the main subject from the waist up, mid-action."
+   }
+  },
+  {
+   "id": 9,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    530,
+    388
+   ],
+   "size": [
+    380,
+    150
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.49.3",
+    "Node name for S&R": "PrimitiveStringMultiline",
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "version": "7.8",
+     "input_ue_unconnectable": {}
+    }
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      3
+     ]
+    }
+   ],
+   "title": "Shot 3: close-up",
+   "widgets_values": [
+    "NEXT SHOT - CLOSE-UP: head and shoulders of the main subject, the face large in the frame."
+   ],
+   "widgets_values_named": {
+    "value": "NEXT SHOT - CLOSE-UP: head and shoulders of the main subject, the face large in the frame."
+   }
+  },
+  {
+   "id": 10,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    950,
+    0
+   ],
+   "size": [
+    380,
+    150
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.49.3",
+    "Node name for S&R": "PrimitiveStringMultiline",
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "version": "7.8",
+     "input_ue_unconnectable": {}
+    }
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      4
+     ]
+    }
+   ],
+   "title": "Shot 4: insert",
+   "widgets_values": [
+    "NEXT SHOT - INSERT: an EXTREME CLOSE-UP of the subject's hands on the most important object. No face in the frame."
+   ],
+   "widgets_values_named": {
+    "value": "NEXT SHOT - INSERT: an EXTREME CLOSE-UP of the subject's hands on the most important object. No face in the frame."
+   }
+  },
+  {
+   "id": 11,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    950,
+    194
+   ],
+   "size": [
+    380,
+    150
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.49.3",
+    "Node name for S&R": "PrimitiveStringMultiline",
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "version": "7.8",
+     "input_ue_unconnectable": {}
+    }
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      5
+     ]
+    }
+   ],
+   "title": "Shot 5: over the shoulder",
+   "widgets_values": [
+    "NEXT SHOT - OVER THE SHOULDER: the camera is behind the main subject, looking past their shoulder at what they see. The subject is seen only from behind."
+   ],
+   "widgets_values_named": {
+    "value": "NEXT SHOT - OVER THE SHOULDER: the camera is behind the main subject, looking past their shoulder at what they see. The subject is seen only from behind."
+   }
+  },
+  {
+   "id": 12,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    950,
+    388
+   ],
+   "size": [
+    380,
+    150
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.49.3",
+    "Node name for S&R": "PrimitiveStringMultiline",
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "version": "7.8",
+     "input_ue_unconnectable": {}
+    }
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      6
+     ]
+    }
+   ],
+   "title": "Shot 6: low angle",
+   "widgets_values": [
+    "NEXT SHOT - LOWANGLE: a LOW-ANGLE shot from table height, looking up at the subject."
+   ],
+   "widgets_values_named": {
+    "value": "NEXT SHOT - LOWANGLE: a LOW-ANGLE shot from table height, looking up at the subject."
+   }
+  },
+  {
+   "id": 13,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    1370,
+    0
+   ],
+   "size": [
+    380,
+    150
+   ],
+   "flags": {},
+   "order": 12,
+   "mode": 0,
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.49.3",
+    "Node name for S&R": "PrimitiveStringMultiline",
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "version": "7.8",
+     "input_ue_unconnectable": {}
+    }
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      7
+     ]
+    }
+   ],
+   "title": "Shot 7: overhead",
+   "widgets_values": [
+    "NEXT SHOT - OVERHEAD: an OVERHEAD BIRD'S-EYE shot looking straight down on the subject and the surface in front of them."
+   ],
+   "widgets_values_named": {
+    "value": "NEXT SHOT - OVERHEAD: an OVERHEAD BIRD'S-EYE shot looking straight down on the subject and the surface in front of them."
+   }
+  },
+  {
+   "id": 14,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    1370,
+    194
+   ],
+   "size": [
+    380,
+    150
+   ],
+   "flags": {},
+   "order": 13,
+   "mode": 0,
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.49.3",
+    "Node name for S&R": "PrimitiveStringMultiline",
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "version": "7.8",
+     "input_ue_unconnectable": {}
+    }
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      8
+     ]
+    }
+   ],
+   "title": "Shot 8: dutch",
+   "widgets_values": [
+    "NEXT SHOT - DUTCH: the camera is tilted hard to one side, like a tilted photograph. Vertical lines lean about 20 degrees and the horizon slopes."
+   ],
+   "widgets_values_named": {
+    "value": "NEXT SHOT - DUTCH: the camera is tilted hard to one side, like a tilted photograph. Vertical lines lean about 20 degrees and the horizon slopes."
+   }
+  },
+  {
+   "id": 15,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    1370,
+    388
+   ],
+   "size": [
+    380,
+    150
+   ],
+   "flags": {},
+   "order": 14,
+   "mode": 0,
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.49.3",
+    "Node name for S&R": "PrimitiveStringMultiline",
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "version": "7.8",
+     "input_ue_unconnectable": {}
+    }
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      9
+     ]
+    }
+   ],
+   "title": "Shot 9: profile",
+   "widgets_values": [
+    "NEXT SHOT - PROFILE: the camera has moved 90 degrees to the side of the main subject. A side-on profile view of the subject, from the chest up."
+   ],
+   "widgets_values_named": {
+    "value": "NEXT SHOT - PROFILE: the camera has moved 90 degrees to the side of the main subject. A side-on profile view of the subject, from the chest up."
+   }
+  },
+  {
+   "id": 16,
+   "type": "CreateList",
+   "pos": [
+    1790,
+    0
+   ],
+   "size": [
+    380,
+    240
+   ],
+   "flags": {},
+   "order": 20,
+   "mode": 0,
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.49.3",
+    "Node name for S&R": "CreateList",
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "version": "7.8",
+     "input_ue_unconnectable": {}
+    }
+   },
+   "inputs": [
+    {
+     "name": "inputs",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "inputs.input0",
+     "type": "*",
+     "link": 1
+    },
+    {
+     "name": "inputs.input1",
+     "shape": 7,
+     "type": "*",
+     "link": 2
+    },
+    {
+     "name": "inputs.input2",
+     "shape": 7,
+     "type": "*",
+     "link": 3
+    },
+    {
+     "name": "inputs.input3",
+     "shape": 7,
+     "type": "*",
+     "link": 4
+    },
+    {
+     "name": "inputs.input4",
+     "shape": 7,
+     "type": "*",
+     "link": 5
+    },
+    {
+     "name": "inputs.input5",
+     "shape": 7,
+     "type": "*",
+     "link": 6
+    },
+    {
+     "name": "inputs.input6",
+     "shape": 7,
+     "type": "*",
+     "link": 7
+    },
+    {
+     "name": "inputs.input7",
+     "shape": 7,
+     "type": "*",
+     "link": 8
+    },
+    {
+     "name": "inputs.input8",
+     "shape": 7,
+     "type": "*",
+     "link": 9
+    },
+    {
+     "name": "inputs.input9",
+     "shape": 7,
+     "type": "*",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "list",
+     "shape": 6,
+     "type": "*",
+     "links": [
+      25,
+      28
+     ]
+    }
+   ],
+   "title": "Shot list"
+  },
+  {
+   "id": 17,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    1790,
+    284
+   ],
+   "size": [
+    380,
+    230
+   ],
+   "flags": {},
+   "order": 15,
+   "mode": 0,
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.49.3",
+    "Node name for S&R": "PrimitiveStringMultiline",
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "version": "7.8",
+     "input_ue_unconnectable": {}
+    }
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      10
+     ]
+    }
+   ],
+   "title": "Continuity rules (added to every shot)",
+   "widgets_values": [
+    "Advance the action visibly - a new pose, the moment progressed, never a re-render of the previous frame. Same character (face, hair, wardrobe), same location, same props, same lighting and color grade across the whole sequence. Only the people and objects already in the source frame: nobody new, nothing duplicated.\n\nSCENE: "
+   ],
+   "widgets_values_named": {
+    "value": "Advance the action visibly - a new pose, the moment progressed, never a re-render of the previous frame. Same character (face, hair, wardrobe), same location, same props, same lighting and color grade across the whole sequence. Only the people and objects already in the source frame: nobody new, nothing duplicated.\n\nSCENE: "
+   }
+  },
+  {
+   "id": 18,
+   "type": "StringConcatenate",
+   "pos": [
+    1790,
+    558
+   ],
+   "size": [
+    380,
+    166
+   ],
+   "flags": {},
+   "order": 21,
+   "mode": 0,
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.49.3",
+    "Node name for S&R": "StringConcatenate",
+    "ue_properties": {
+     "widget_ue_connectable": {
+      "string_a": true,
+      "string_b": true
+     },
+     "version": "7.8",
+     "input_ue_unconnectable": {}
+    }
+   },
+   "inputs": [
+    {
+     "name": "string_a",
+     "type": "STRING",
+     "widget": {
+      "name": "string_a"
+     },
+     "link": 10
+    },
+    {
+     "name": "string_b",
+     "type": "STRING",
+     "widget": {
+      "name": "string_b"
+     },
+     "link": 11
+    }
+   ],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      26
+     ]
+    }
+   ],
+   "title": "Rules + scene",
+   "widgets_values": [
+    "",
+    "",
+    ""
+   ],
+   "widgets_values_named": {
+    "string_a": "",
+    "string_b": "",
+    "delimiter": ""
+   }
+  },
+  {
+   "id": 19,
+   "type": "UNETLoader",
+   "pos": [
+    2280,
+    0
+   ],
+   "size": [
+    400,
+    116
+   ],
+   "flags": {},
+   "order": 16,
+   "mode": 0,
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.49.3",
+    "Node name for S&R": "UNETLoader",
+    "models": [
+     {
+      "name": "qwen_image_edit_2511_fp8mixed.safetensors",
+      "directory": "diffusion_models",
+      "url": "https://huggingface.co/Comfy-Org/Qwen-Image-Edit_ComfyUI/resolve/main/split_files/diffusion_models/qwen_image_edit_2511_fp8mixed.safetensors"
+     }
+    ],
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "version": "7.8",
+     "input_ue_unconnectable": {}
+    }
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      12
+     ]
+    }
+   ],
+   "title": "Qwen-Image-Edit 2511 (fp8)",
+   "widgets_values": [
+    "qwen_image_edit_2511_fp8mixed.safetensors",
+    "default"
+   ],
+   "widgets_values_named": {
+    "unet_name": "qwen_image_edit_2511_fp8mixed.safetensors",
+    "weight_dtype": "default"
+   }
+  },
+  {
+   "id": 20,
+   "type": "CLIPLoader",
+   "pos": [
+    2280,
+    160
+   ],
+   "size": [
+    400,
+    142
+   ],
+   "flags": {},
+   "order": 17,
+   "mode": 0,
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.49.3",
+    "Node name for S&R": "CLIPLoader",
+    "models": [
+     {
+      "name": "qwen_2.5_vl_7b_fp8_scaled.safetensors",
+      "directory": "text_encoders",
+      "url": "https://huggingface.co/Comfy-Org/Qwen-Image_ComfyUI/resolve/main/split_files/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors"
+     }
+    ],
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "version": "7.8",
+     "input_ue_unconnectable": {}
+    }
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      21,
+      29
+     ]
+    }
+   ],
+   "title": "Text encoder (Qwen 2.5 VL)",
+   "widgets_values": [
+    "qwen_2.5_vl_7b_fp8_scaled.safetensors",
+    "qwen_image",
+    "default"
+   ],
+   "widgets_values_named": {
+    "clip_name": "qwen_2.5_vl_7b_fp8_scaled.safetensors",
+    "type": "qwen_image",
+    "device": "default"
+   }
+  },
+  {
+   "id": 21,
+   "type": "VAELoader",
+   "pos": [
+    2280,
+    346
+   ],
+   "size": [
+    400,
+    90
+   ],
+   "flags": {},
+   "order": 18,
+   "mode": 0,
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.49.3",
+    "Node name for S&R": "VAELoader",
+    "models": [
+     {
+      "name": "qwen_image_vae.safetensors",
+      "directory": "vae",
+      "url": "https://huggingface.co/Comfy-Org/Qwen-Image_ComfyUI/resolve/main/split_files/vae/qwen_image_vae.safetensors"
+     }
+    ],
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "version": "7.8",
+     "input_ue_unconnectable": {}
+    }
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      20,
+      23,
+      32,
+      43
+     ]
+    }
+   ],
+   "title": "Qwen VAE",
+   "widgets_values": [
+    "qwen_image_vae.safetensors"
+   ],
+   "widgets_values_named": {
+    "vae_name": "qwen_image_vae.safetensors"
+   }
+  },
+  {
+   "id": 22,
+   "type": "LoraLoaderModelOnly",
+   "pos": [
+    2280,
+    480
+   ],
+   "size": [
+    400,
+    82
+   ],
+   "flags": {},
+   "order": 22,
+   "mode": 0,
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.49.3",
+    "Node name for S&R": "LoraLoaderModelOnly",
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "version": "7.8",
+     "input_ue_unconnectable": {}
+    },
+    "models": [
+     {
+      "name": "Qwen-Image-Edit-2511-Lightning-4steps-V1.0-fp32.safetensors",
+      "directory": "loras",
+      "url": "https://huggingface.co/lightx2v/Qwen-Image-Edit-2511-Lightning/resolve/main/Qwen-Image-Edit-2511-Lightning-4steps-V1.0-fp32.safetensors"
+     }
+    ]
+   },
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 12
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      13
+     ]
+    }
+   ],
+   "title": "Lightning 4-step LoRA",
+   "widgets_values": [
+    "Qwen-Image-Edit-2511-Lightning-4steps-V1.0-fp32.safetensors",
+    1
+   ],
+   "widgets_values_named": {
+    "lora_name": "Qwen-Image-Edit-2511-Lightning-4steps-V1.0-fp32.safetensors",
+    "strength_model": 1
+   }
+  },
+  {
+   "id": 23,
+   "type": "LoraLoaderModelOnly",
+   "pos": [
+    2280,
+    606
+   ],
+   "size": [
+    400,
+    116
+   ],
+   "flags": {},
+   "order": 27,
+   "mode": 0,
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.49.3",
+    "Node name for S&R": "LoraLoaderModelOnly",
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "version": "7.8",
+     "input_ue_unconnectable": {}
+    },
+    "models": [
+     {
+      "name": "qwen-edit-skin.safetensors",
+      "directory": "loras",
+      "url": "https://huggingface.co/tlennon-ie/qwen-edit-skin/resolve/main/qwen-edit-skin.safetensors"
+     }
+    ]
+   },
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 13
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      14
+     ]
+    }
+   ],
+   "title": "Skin texture LoRA",
+   "widgets_values": [
+    "qwen-edit-skin.safetensors",
+    1
+   ],
+   "widgets_values_named": {
+    "lora_name": "qwen-edit-skin.safetensors",
+    "strength_model": 1
+   }
+  },
+  {
+   "id": 24,
+   "type": "Power Lora Loader (rgthree)",
+   "pos": [
+    2280,
+    766
+   ],
+   "size": [
+    400,
+    138
+   ],
+   "flags": {},
+   "order": 31,
+   "mode": 0,
+   "properties": {
+    "cnr_id": "rgthree-comfy",
+    "ver": "449c58fcdd612f7733e54c51f6758ead63fa180b",
+    "Show Strengths": "Single Strength",
+    "Match": "",
+    "Node name for S&R": "Power Lora Loader (rgthree)",
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "version": "7.8",
+     "input_ue_unconnectable": {}
+    }
+   },
+   "inputs": [
+    {
+     "dir": 3,
+     "name": "model",
+     "type": "MODEL",
+     "link": 14
+    },
+    {
+     "dir": 3,
+     "name": "clip",
+     "type": "CLIP",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "dir": 4,
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      15
+     ]
+    },
+    {
+     "dir": 4,
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": null
+    }
+   ],
+   "title": "Your LoRAs (optional)",
+   "widgets_values": [
+    {},
+    {
+     "type": "PowerLoraLoaderHeaderWidget"
+    },
+    {},
+    ""
+   ],
+   "widgets_values_named": {
+    "divider": {},
+    "PowerLoraLoaderHeaderWidget": {
+     "type": "PowerLoraLoaderHeaderWidget"
+    },
+    "divider#2": {},
+    "\u2795 Add Lora": ""
+   }
+  },
+  {
+   "id": 25,
+   "type": "ModelSamplingAuraFlow",
+   "pos": [
+    2280,
+    948
+   ],
+   "size": [
+    400,
+    116
+   ],
+   "flags": {},
+   "order": 33,
+   "mode": 0,
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.49.3",
+    "Node name for S&R": "ModelSamplingAuraFlow",
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "version": "7.8",
+     "input_ue_unconnectable": {}
+    }
+   },
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 15
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      16
+     ]
+    }
+   ],
+   "title": "Sampling shift 3.1",
+   "widgets_values": [
+    3.1,
+    "flow"
+   ],
+   "widgets_values_named": {
+    "shift": 3.1,
+    "sampling": "flow"
+   }
+  },
+  {
+   "id": 26,
+   "type": "CFGNorm",
+   "pos": [
+    2280,
+    1108
+   ],
+   "size": [
+    400,
+    116
+   ],
+   "flags": {},
+   "order": 35,
+   "mode": 0,
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.49.3",
+    "Node name for S&R": "CFGNorm",
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "version": "7.8",
+     "input_ue_unconnectable": {}
+    }
+   },
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 16
+    }
+   ],
+   "outputs": [
+    {
+     "name": "patched_model",
+     "type": "MODEL",
+     "links": [
+      37
+     ]
+    }
+   ],
+   "title": "CFG norm",
+   "widgets_values": [
+    1,
+    false
+   ],
+   "widgets_values_named": {
+    "strength": 1,
+    "pre_cfg": false
+   }
+  },
+  {
+   "id": 27,
+   "type": "ImageScaleToTotalPixels",
+   "pos": [
+    2790,
+    0
+   ],
+   "size": [
+    400,
+    138
+   ],
+   "flags": {},
+   "order": 19,
+   "mode": 0,
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.49.3",
+    "Node name for S&R": "ImageScaleToTotalPixels",
+    "ue_properties": {
+     "widget_ue_connectable": {
+      "megapixels": true
+     },
+     "version": "7.8",
+     "input_ue_unconnectable": {}
+    }
+   },
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 17
+    },
+    {
+     "name": "megapixels",
+     "type": "FLOAT",
+     "widget": {
+      "name": "megapixels"
+     },
+     "link": 18
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      19,
+      22,
+      31,
+      47
+     ]
+    }
+   ],
+   "title": "Source at working size",
+   "widgets_values": [
+    "lanczos",
+    1,
+    1
+   ],
+   "widgets_values_named": {
+    "upscale_method": "lanczos",
+    "megapixels": 1,
+    "resolution_steps": 1
+   }
+  },
+  {
+   "id": 28,
+   "type": "VAEEncode",
+   "pos": [
+    2790,
+    182
+   ],
+   "size": [
+    400,
+    86
+   ],
+   "flags": {},
+   "order": 23,
+   "mode": 0,
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.49.3",
+    "Node name for S&R": "VAEEncode",
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "version": "7.8",
+     "input_ue_unconnectable": {}
+    }
+   },
+   "inputs": [
+    {
+     "name": "pixels",
+     "type": "IMAGE",
+     "link": 19
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 20
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      40
+     ]
+    }
+   ],
+   "title": "Source to latent"
+  },
+  {
+   "id": 29,
+   "type": "TextEncodeQwenImageEditPlus",
+   "pos": [
+    2790,
+    312
+   ],
+   "size": [
+    400,
+    168
+   ],
+   "flags": {},
+   "order": 24,
+   "mode": 0,
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.49.3",
+    "Node name for S&R": "TextEncodeQwenImageEditPlus",
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "version": "7.8",
+     "input_ue_unconnectable": {}
+    }
+   },
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 21
+    },
+    {
+     "name": "vae",
+     "shape": 7,
+     "type": "VAE",
+     "link": 23
+    },
+    {
+     "name": "image1",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 22
+    },
+    {
+     "name": "image2",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": null
+    },
+    {
+     "name": "image3",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      24
+     ]
+    }
+   ],
+   "title": "Negative (empty prompt)",
+   "widgets_values": [
+    ""
+   ],
+   "widgets_values_named": {
+    "prompt": ""
+   }
+  },
+  {
+   "id": 30,
+   "type": "FluxKontextMultiReferenceLatentMethod",
+   "pos": [
+    2790,
+    524
+   ],
+   "size": [
+    400,
+    90
+   ],
+   "flags": {},
+   "order": 28,
+   "mode": 0,
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.49.3",
+    "Node name for S&R": "FluxKontextMultiReferenceLatentMethod",
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "version": "7.8",
+     "input_ue_unconnectable": {}
+    }
+   },
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 24
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      39
+     ]
+    }
+   ],
+   "title": "Reference method (negative)",
+   "widgets_values": [
+    "index_timestep_zero"
+   ],
+   "widgets_values_named": {
+    "reference_latents_method": "index_timestep_zero"
+   }
+  },
+  {
+   "id": 31,
+   "type": "StringConcatenate",
+   "pos": [
+    3300,
+    0
+   ],
+   "size": [
+    420,
+    166
+   ],
+   "flags": {},
+   "order": 26,
+   "mode": 0,
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.49.3",
+    "Node name for S&R": "StringConcatenate",
+    "ue_properties": {
+     "widget_ue_connectable": {
+      "string_a": true,
+      "string_b": true
+     },
+     "version": "7.8",
+     "input_ue_unconnectable": {}
+    }
+   },
+   "inputs": [
+    {
+     "name": "string_a",
+     "type": "STRING",
+     "widget": {
+      "name": "string_a"
+     },
+     "link": 25
+    },
+    {
+     "name": "string_b",
+     "type": "STRING",
+     "widget": {
+      "name": "string_b"
+     },
+     "link": 26
+    }
+   ],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      27
+     ]
+    }
+   ],
+   "title": "Each shot + rules + scene",
+   "widgets_values": [
+    "",
+    "",
+    " "
+   ],
+   "widgets_values_named": {
+    "string_a": "",
+    "string_b": "",
+    "delimiter": " "
+   }
+  },
+  {
+   "id": 32,
+   "type": "StringConcatenate",
+   "pos": [
+    3300,
+    210
+   ],
+   "size": [
+    420,
+    166
+   ],
+   "flags": {},
+   "order": 30,
+   "mode": 0,
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.49.3",
+    "Node name for S&R": "StringConcatenate",
+    "ue_properties": {
+     "widget_ue_connectable": {
+      "string_a": true,
+      "string_b": true
+     },
+     "version": "7.8",
+     "input_ue_unconnectable": {}
+    }
+   },
+   "inputs": [
+    {
+     "name": "string_a",
+     "type": "STRING",
+     "widget": {
+      "name": "string_a"
+     },
+     "link": 27
+    },
+    {
+     "name": "string_b",
+     "type": "STRING",
+     "widget": {
+      "name": "string_b"
+     },
+     "link": 28
+    }
+   ],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      30
+     ]
+    }
+   ],
+   "title": "Framing repeated as the last line",
+   "widgets_values": [
+    "",
+    "",
+    "\n\nFRAME THIS SHOT AS: "
+   ],
+   "widgets_values_named": {
+    "string_a": "",
+    "string_b": "",
+    "delimiter": "\n\nFRAME THIS SHOT AS: "
+   }
+  },
+  {
+   "id": 33,
+   "type": "TextEncodeQwenImageEditPlus",
+   "pos": [
+    3300,
+    420
+   ],
+   "size": [
+    420,
+    174
+   ],
+   "flags": {},
+   "order": 32,
+   "mode": 0,
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.49.3",
+    "Node name for S&R": "TextEncodeQwenImageEditPlus",
+    "ue_properties": {
+     "widget_ue_connectable": {
+      "prompt": true
+     },
+     "version": "7.8",
+     "input_ue_unconnectable": {}
+    }
+   },
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 29
+    },
+    {
+     "name": "prompt",
+     "type": "STRING",
+     "widget": {
+      "name": "prompt"
+     },
+     "link": 30
+    },
+    {
+     "name": "vae",
+     "shape": 7,
+     "type": "VAE",
+     "link": 32
+    },
+    {
+     "name": "image1",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 31
+    },
+    {
+     "name": "image2",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": null
+    },
+    {
+     "name": "image3",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      33
+     ]
+    }
+   ],
+   "title": "Shot brief + source",
+   "widgets_values": [
+    ""
+   ],
+   "widgets_values_named": {
+    "prompt": ""
+   }
+  },
+  {
+   "id": 34,
+   "type": "FluxKontextMultiReferenceLatentMethod",
+   "pos": [
+    3300,
+    638
+   ],
+   "size": [
+    420,
+    90
+   ],
+   "flags": {},
+   "order": 34,
+   "mode": 0,
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.49.3",
+    "Node name for S&R": "FluxKontextMultiReferenceLatentMethod",
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "version": "7.8",
+     "input_ue_unconnectable": {}
+    }
+   },
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 33
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      34
+     ]
+    }
+   ],
+   "title": "Reference method: Shot brief + source",
+   "widgets_values": [
+    "index_timestep_zero"
+   ],
+   "widgets_values_named": {
+    "reference_latents_method": "index_timestep_zero"
+   }
+  },
+  {
+   "id": 35,
+   "type": "StartLoop",
+   "pos": [
+    3830,
+    0
+   ],
+   "size": [
+    420,
+    204
+   ],
+   "flags": {},
+   "order": 36,
+   "mode": 0,
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.49.3",
+    "Node name for S&R": "StartLoop",
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "version": "7.8",
+     "input_ue_unconnectable": {}
+    }
+   },
+   "inputs": [
+    {
+     "name": "mode.list",
+     "type": "*",
+     "link": 34
+    },
+    {
+     "name": "parent_iteration",
+     "shape": 7,
+     "type": "INT",
+     "link": null
+    },
+    {
+     "name": "initial_iteration_value",
+     "shape": 7,
+     "type": "*",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "iteration_index",
+     "type": "INT",
+     "links": [
+      36
+     ]
+    },
+    {
+     "name": "is_first",
+     "type": "BOOLEAN",
+     "links": null
+    },
+    {
+     "name": "is_last",
+     "type": "BOOLEAN",
+     "links": null
+    },
+    {
+     "name": "list_item",
+     "type": "*",
+     "links": [
+      38
+     ]
+    },
+    {
+     "name": "current_iteration_value",
+     "type": "*",
+     "links": null
+    }
+   ],
+   "title": "Start loop: one pass per shot",
+   "widgets_values": [
+    "List",
+    false
+   ],
+   "widgets_values_named": {
+    "mode": "List",
+    "cache_iterations": false
+   }
+  },
+  {
+   "id": 36,
+   "type": "ComfyMathExpression",
+   "pos": [
+    3830,
+    248
+   ],
+   "size": [
+    420,
+    168
+   ],
+   "flags": {},
+   "order": 37,
+   "mode": 0,
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.49.3",
+    "Node name for S&R": "ComfyMathExpression",
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "version": "7.8",
+     "input_ue_unconnectable": {}
+    }
+   },
+   "inputs": [
+    {
+     "name": "values",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "values.a",
+     "shape": 7,
+     "type": "FLOAT,INT,BOOLEAN",
+     "link": 35
+    },
+    {
+     "name": "values.b",
+     "shape": 7,
+     "type": "FLOAT,INT,BOOLEAN",
+     "link": 36
+    },
+    {
+     "name": "values.c",
+     "shape": 7,
+     "type": "FLOAT,INT,BOOLEAN",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "FLOAT",
+     "type": "FLOAT",
+     "links": null
+    },
+    {
+     "name": "INT",
+     "type": "INT",
+     "links": [
+      41
+     ]
+    },
+    {
+     "name": "BOOL",
+     "type": "BOOLEAN",
+     "links": null
+    }
+   ],
+   "title": "Seed for this shot",
+   "widgets_values": [
+    "a + b"
+   ],
+   "widgets_values_named": {
+    "expression": "a + b"
+   }
+  },
+  {
+   "id": 37,
+   "type": "KSampler",
+   "pos": [
+    3830,
+    460
+   ],
+   "size": [
+    420,
+    308
+   ],
+   "flags": {},
+   "order": 38,
+   "mode": 0,
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.49.3",
+    "Node name for S&R": "KSampler",
+    "ue_properties": {
+     "widget_ue_connectable": {
+      "seed": true
+     },
+     "version": "7.8",
+     "input_ue_unconnectable": {}
+    }
+   },
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 37
+    },
+    {
+     "name": "seed",
+     "type": "INT",
+     "widget": {
+      "name": "seed"
+     },
+     "link": 41
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 38
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 39
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 40
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      42
+     ]
+    }
+   ],
+   "title": "Sample this shot",
+   "widgets_values": [
+    0,
+    "fixed",
+    4,
+    1,
+    "euler",
+    "simple",
+    1
+   ],
+   "widgets_values_named": {
+    "seed": 0,
+    "control_after_generate": "fixed",
+    "steps": 4,
+    "cfg": 1,
+    "sampler_name": "euler",
+    "scheduler": "simple",
+    "denoise": 1
+   }
+  },
+  {
+   "id": 38,
+   "type": "VAEDecode",
+   "pos": [
+    3830,
+    812
+   ],
+   "size": [
+    420,
+    86
+   ],
+   "flags": {},
+   "order": 39,
+   "mode": 0,
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.49.3",
+    "Node name for S&R": "VAEDecode",
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "version": "7.8",
+     "input_ue_unconnectable": {}
+    }
+   },
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 42
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 43
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      44
+     ]
+    }
+   ],
+   "title": "Decode"
+  },
+  {
+   "id": 39,
+   "type": "EndLoop",
+   "pos": [
+    3830,
+    942
+   ],
+   "size": [
+    420,
+    118
+   ],
+   "flags": {},
+   "order": 40,
+   "mode": 0,
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.49.3",
+    "Node name for S&R": "EndLoop",
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "version": "7.8",
+     "input_ue_unconnectable": {}
+    }
+   },
+   "inputs": [
+    {
+     "name": "output_value",
+     "shape": 7,
+     "type": "*",
+     "link": 44
+    },
+    {
+     "name": "next_iteration_value",
+     "shape": 7,
+     "type": "*",
+     "link": null
+    },
+    {
+     "name": "terminations",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "terminations.termination0",
+     "shape": 7,
+     "type": "*",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "outputs",
+     "shape": 6,
+     "type": "IMAGE",
+     "links": [
+      45,
+      46
+     ]
+    }
+   ],
+   "title": "End loop: collect every shot",
+   "widgets_values": [
+    true
+   ],
+   "widgets_values_named": {
+    "accumulate": true
+   }
+  },
+  {
+   "id": 40,
+   "type": "SaveImage",
+   "pos": [
+    4360,
+    0
+   ],
+   "size": [
+    440,
+    420
+   ],
+   "flags": {},
+   "order": 41,
+   "mode": 0,
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.49.3",
+    "Node name for S&R": "SaveImage",
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "version": "7.8",
+     "input_ue_unconnectable": {}
+    }
+   },
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 45
+    }
+   ],
+   "outputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "links": null
+    }
+   ],
+   "title": "Save every shot",
+   "widgets_values": [
+    "shot-coverage/shot"
+   ],
+   "widgets_values_named": {
+    "filename_prefix": "shot-coverage/shot"
+   }
+  },
+  {
+   "id": 41,
+   "type": "RebatchImages",
+   "pos": [
+    4360,
+    464
+   ],
+   "size": [
+    440,
+    90
+   ],
+   "flags": {},
+   "order": 42,
+   "mode": 0,
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.49.3",
+    "Node name for S&R": "RebatchImages",
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "version": "7.8",
+     "input_ue_unconnectable": {}
+    }
+   },
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 46
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "shape": 6,
+     "type": "IMAGE",
+     "links": [
+      50
+     ]
+    }
+   ],
+   "title": "All shots as one batch",
+   "widgets_values": [
+    16
+   ],
+   "widgets_values_named": {
+    "batch_size": 16
+   }
+  },
+  {
+   "id": 42,
+   "type": "GetImageSize",
+   "pos": [
+    4360,
+    598
+   ],
+   "size": [
+    440,
+    108
+   ],
+   "flags": {},
+   "order": 25,
+   "mode": 0,
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.49.3",
+    "Node name for S&R": "GetImageSize",
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "version": "7.8",
+     "input_ue_unconnectable": {}
+    }
+   },
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 47
+    }
+   ],
+   "outputs": [
+    {
+     "name": "width",
+     "type": "INT",
+     "links": [
+      48
+     ]
+    },
+    {
+     "name": "height",
+     "type": "INT",
+     "links": [
+      49
+     ]
+    },
+    {
+     "name": "batch_size",
+     "type": "INT",
+     "links": null
+    }
+   ],
+   "title": "Working size"
+  },
+  {
+   "id": 43,
+   "type": "ComfyMathExpression",
+   "pos": [
+    4360,
+    750
+   ],
+   "size": [
+    440,
+    168
+   ],
+   "flags": {},
+   "order": 29,
+   "mode": 0,
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.49.3",
+    "Node name for S&R": "ComfyMathExpression",
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "version": "7.8",
+     "input_ue_unconnectable": {}
+    }
+   },
+   "inputs": [
+    {
+     "name": "values",
+     "type": "COMFY_AUTOGROW_V3",
+     "link": null
+    },
+    {
+     "name": "values.a",
+     "shape": 7,
+     "type": "FLOAT,INT,BOOLEAN",
+     "link": 48
+    },
+    {
+     "name": "values.b",
+     "shape": 7,
+     "type": "FLOAT,INT,BOOLEAN",
+     "link": 49
+    },
+    {
+     "name": "values.c",
+     "shape": 7,
+     "type": "FLOAT,INT,BOOLEAN",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "FLOAT",
+     "type": "FLOAT",
+     "links": null
+    },
+    {
+     "name": "INT",
+     "type": "INT",
+     "links": [
+      52
+     ]
+    },
+    {
+     "name": "BOOL",
+     "type": "BOOLEAN",
+     "links": null
+    }
+   ],
+   "title": "Contact sheet cell height",
+   "widgets_values": [
+    "round(640 * b / a)"
+   ],
+   "widgets_values_named": {
+    "expression": "round(640 * b / a)"
+   }
+  },
+  {
+   "id": 44,
+   "type": "ImageGrid",
+   "pos": [
+    4360,
+    962
+   ],
+   "size": [
+    440,
+    160
+   ],
+   "flags": {},
+   "order": 43,
+   "mode": 0,
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.49.3",
+    "Node name for S&R": "ImageGrid",
+    "ue_properties": {
+     "widget_ue_connectable": {
+      "columns": true,
+      "cell_height": true
+     },
+     "version": "7.8",
+     "input_ue_unconnectable": {}
+    }
+   },
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 50
+    },
+    {
+     "name": "columns",
+     "type": "INT",
+     "widget": {
+      "name": "columns"
+     },
+     "link": 51
+    },
+    {
+     "name": "cell_height",
+     "type": "INT",
+     "widget": {
+      "name": "cell_height"
+     },
+     "link": 52
+    }
+   ],
+   "outputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "links": [
+      53
+     ]
+    }
+   ],
+   "title": "Contact sheet",
+   "widgets_values": [
+    4,
+    640,
+    256,
+    8
+   ],
+   "widgets_values_named": {
+    "columns": 4,
+    "cell_width": 640,
+    "cell_height": 256,
+    "padding": 8
+   }
+  },
+  {
+   "id": 45,
+   "type": "SaveImage",
+   "pos": [
+    4360,
+    1166
+   ],
+   "size": [
+    440,
+    420
+   ],
+   "flags": {},
+   "order": 44,
+   "mode": 0,
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.49.3",
+    "Node name for S&R": "SaveImage",
+    "ue_properties": {
+     "widget_ue_connectable": {},
+     "version": "7.8",
+     "input_ue_unconnectable": {}
+    }
+   },
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 53
+    }
+   ],
+   "outputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "links": null
+    }
+   ],
+   "title": "Save contact sheet",
+   "widgets_values": [
+    "shot-coverage/contact_sheet"
+   ],
+   "widgets_values_named": {
+    "filename_prefix": "shot-coverage/contact_sheet"
+   }
+  }
+ ],
+ "links": [
+  [
+   10,
+   17,
+   0,
+   18,
+   0,
+   "STRING"
+  ],
+  [
+   11,
+   3,
+   0,
+   18,
+   1,
+   "STRING"
+  ],
+  [
+   12,
+   19,
+   0,
+   22,
+   0,
+   "MODEL"
+  ],
+  [
+   13,
+   22,
+   0,
+   23,
+   0,
+   "MODEL"
+  ],
+  [
+   14,
+   23,
+   0,
+   24,
+   0,
+   "MODEL"
+  ],
+  [
+   15,
+   24,
+   0,
+   25,
+   0,
+   "MODEL"
+  ],
+  [
+   16,
+   25,
+   0,
+   26,
+   0,
+   "MODEL"
+  ],
+  [
+   17,
+   2,
+   0,
+   27,
+   0,
+   "IMAGE"
+  ],
+  [
+   19,
+   27,
+   0,
+   28,
+   0,
+   "IMAGE"
+  ],
+  [
+   20,
+   21,
+   0,
+   28,
+   1,
+   "VAE"
+  ],
+  [
+   21,
+   20,
+   0,
+   29,
+   0,
+   "CLIP"
+  ],
+  [
+   24,
+   29,
+   0,
+   30,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   25,
+   16,
+   0,
+   31,
+   0,
+   "STRING"
+  ],
+  [
+   26,
+   18,
+   0,
+   31,
+   1,
+   "STRING"
+  ],
+  [
+   27,
+   31,
+   0,
+   32,
+   0,
+   "STRING"
+  ],
+  [
+   28,
+   16,
+   0,
+   32,
+   1,
+   "STRING"
+  ],
+  [
+   29,
+   20,
+   0,
+   33,
+   0,
+   "CLIP"
+  ],
+  [
+   30,
+   32,
+   0,
+   33,
+   1,
+   "STRING"
+  ],
+  [
+   31,
+   27,
+   0,
+   33,
+   3,
+   "IMAGE"
+  ],
+  [
+   32,
+   21,
+   0,
+   33,
+   2,
+   "VAE"
+  ],
+  [
+   33,
+   33,
+   0,
+   34,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   37,
+   26,
+   0,
+   37,
+   0,
+   "MODEL"
+  ],
+  [
+   41,
+   36,
+   1,
+   37,
+   1,
+   "INT"
+  ],
+  [
+   42,
+   37,
+   0,
+   38,
+   0,
+   "LATENT"
+  ],
+  [
+   43,
+   21,
+   0,
+   38,
+   1,
+   "VAE"
+  ],
+  [
+   45,
+   39,
+   0,
+   40,
+   0,
+   "IMAGE"
+  ],
+  [
+   46,
+   39,
+   0,
+   41,
+   0,
+   "IMAGE"
+  ],
+  [
+   47,
+   27,
+   0,
+   42,
+   0,
+   "IMAGE"
+  ],
+  [
+   50,
+   41,
+   0,
+   44,
+   0,
+   "IMAGE"
+  ],
+  [
+   51,
+   6,
+   0,
+   44,
+   1,
+   "INT"
+  ],
+  [
+   53,
+   44,
+   0,
+   45,
+   0,
+   "IMAGE"
+  ],
+  [
+   1,
+   7,
+   0,
+   16,
+   1,
+   "STRING"
+  ],
+  [
+   2,
+   8,
+   0,
+   16,
+   2,
+   "STRING"
+  ],
+  [
+   3,
+   9,
+   0,
+   16,
+   3,
+   "STRING"
+  ],
+  [
+   4,
+   10,
+   0,
+   16,
+   4,
+   "STRING"
+  ],
+  [
+   5,
+   11,
+   0,
+   16,
+   5,
+   "STRING"
+  ],
+  [
+   6,
+   12,
+   0,
+   16,
+   6,
+   "STRING"
+  ],
+  [
+   7,
+   13,
+   0,
+   16,
+   7,
+   "STRING"
+  ],
+  [
+   8,
+   14,
+   0,
+   16,
+   8,
+   "STRING"
+  ],
+  [
+   9,
+   15,
+   0,
+   16,
+   9,
+   "STRING"
+  ],
+  [
+   34,
+   34,
+   0,
+   35,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   35,
+   5,
+   0,
+   36,
+   1,
+   "INT"
+  ],
+  [
+   36,
+   35,
+   0,
+   36,
+   2,
+   "INT"
+  ],
+  [
+   44,
+   38,
+   0,
+   39,
+   0,
+   "IMAGE"
+  ],
+  [
+   48,
+   42,
+   0,
+   43,
+   1,
+   "INT"
+  ],
+  [
+   49,
+   42,
+   1,
+   43,
+   2,
+   "INT"
+  ],
+  [
+   18,
+   4,
+   0,
+   27,
+   1,
+   "FLOAT"
+  ],
+  [
+   23,
+   21,
+   0,
+   29,
+   1,
+   "VAE"
+  ],
+  [
+   22,
+   27,
+   0,
+   29,
+   2,
+   "IMAGE"
+  ],
+  [
+   38,
+   35,
+   3,
+   37,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   39,
+   30,
+   0,
+   37,
+   3,
+   "CONDITIONING"
+  ],
+  [
+   40,
+   28,
+   0,
+   37,
+   4,
+   "LATENT"
+  ],
+  [
+   52,
+   43,
+   1,
+   44,
+   2,
+   "INT"
+  ]
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "title": "1  Inputs",
+   "bounding": [
+    -24,
+    -80,
+    468,
+    1212
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "2  Shot list",
+   "bounding": [
+    506,
+    -80,
+    1688,
+    828
+   ],
+   "color": "#a1663a",
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "3  Qwen-Image-Edit 2511",
+   "bounding": [
+    2256,
+    -80,
+    448,
+    1328
+   ],
+   "color": "#3d7a5c",
+   "flags": {}
+  },
+  {
+   "id": 4,
+   "title": "4  Source and negative",
+   "bounding": [
+    2766,
+    -80,
+    448,
+    718
+   ],
+   "color": "#5a6b7a",
+   "flags": {}
+  },
+  {
+   "id": 5,
+   "title": "5  Encode every shot (one pass)",
+   "bounding": [
+    3276,
+    -80,
+    468,
+    832
+   ],
+   "color": "#a1663a",
+   "flags": {}
+  },
+  {
+   "id": 6,
+   "title": "6  Loop: one sampler, nine passes",
+   "bounding": [
+    3806,
+    -80,
+    468,
+    1164
+   ],
+   "color": "#8a5a9e",
+   "flags": {}
+  },
+  {
+   "id": 7,
+   "title": "7  Stills and contact sheet",
+   "bounding": [
+    4336,
+    -80,
+    488,
+    1690
+   ],
+   "color": "#8a8a3a",
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "author": "Hunter Amato, Amato Consulting (https://amatoconsulting.ai)",
+  "license": "PolyForm Noncommercial License 1.0.0 (https://polyformproject.org/licenses/noncommercial/1.0.0)",
+  "required_notice": "Required Notice: Copyright 2026 Amato Consulting (https://amatoconsulting.ai)",
+  "ue_links": [],
+  "ds": {
+   "scale": 0.36036036036036034,
+   "offset": [
+    784.25,
+    304.25
+   ]
+  },
+  "frontendVersion": "1.61.21",
+  "VHS_latentpreview": false,
+  "VHS_latentpreviewrate": 0,
+  "VHS_MetadataImage": true,
+  "VHS_KeepIntermediate": true
+ },
+ "version": 0.4,
+ "seed_widgets": {
+  "37": 0
+ }
+}

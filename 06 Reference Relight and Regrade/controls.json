@@ -1,0 +1,197 @@
+{
+ "workflow": "Reference Relight and Regrade",
+ "how": "See AGENTS.md at the repository root. Each key under \"files\" is an API export in this folder.",
+ "files": {
+  "Reference Relight and Regrade - text only (API).json": {
+   "controls": [
+    {
+     "title": "Base image (gets relit)",
+     "node": "2",
+     "input": "image",
+     "type": "image file",
+     "default": "your_image.png",
+     "group": "1  Inputs",
+     "key": "Base image (gets relit)"
+    },
+    {
+     "title": "Relighting task",
+     "node": "3",
+     "input": "value",
+     "type": "text",
+     "default": "Natural photoreal sunlight from camera left, cinematic color grade, soft long shadows.",
+     "group": "1  Inputs",
+     "key": "Relighting task"
+    },
+    {
+     "title": "Megapixels (0.25 = draft, 1.0 = full)",
+     "node": "4",
+     "input": "value",
+     "type": "float",
+     "default": 1,
+     "group": "1  Inputs",
+     "key": "Megapixels (0.25 = draft, 1.0 = full)"
+    }
+   ],
+   "seeds": [
+    {
+     "title": "Variant 1",
+     "node": "36",
+     "input": "seed",
+     "default": 101
+    },
+    {
+     "title": "Variant 2",
+     "node": "40",
+     "input": "seed",
+     "default": 102
+    },
+    {
+     "title": "Variant 3",
+     "node": "44",
+     "input": "seed",
+     "default": 103
+    },
+    {
+     "title": "Variant 4",
+     "node": "48",
+     "input": "seed",
+     "default": 104
+    }
+   ],
+   "outputs": [
+    {
+     "title": "Save variant 1",
+     "node": "39",
+     "kind": "image",
+     "filename_prefix": "relight/variant_1"
+    },
+    {
+     "title": "Save variant 2",
+     "node": "43",
+     "kind": "image",
+     "filename_prefix": "relight/variant_2"
+    },
+    {
+     "title": "Save variant 3",
+     "node": "47",
+     "kind": "image",
+     "filename_prefix": "relight/variant_3"
+    },
+    {
+     "title": "Save variant 4",
+     "node": "51",
+     "kind": "image",
+     "filename_prefix": "relight/variant_4"
+    }
+   ],
+   "reports": []
+  },
+  "Reference Relight and Regrade - with reference (API).json": {
+   "controls": [
+    {
+     "title": "Base image (gets relit)",
+     "node": "2",
+     "input": "image",
+     "type": "image file",
+     "default": "your_image.png",
+     "group": "1  Inputs",
+     "key": "Base image (gets relit)"
+    },
+    {
+     "title": "Relighting task",
+     "node": "3",
+     "input": "value",
+     "type": "text",
+     "default": "Natural photoreal sunlight from camera left, cinematic color grade, soft long shadows.",
+     "group": "1  Inputs",
+     "key": "Relighting task"
+    },
+    {
+     "title": "Megapixels (0.25 = draft, 1.0 = full)",
+     "node": "4",
+     "input": "value",
+     "type": "float",
+     "default": 1,
+     "group": "1  Inputs",
+     "key": "Megapixels (0.25 = draft, 1.0 = full)"
+    },
+    {
+     "title": "Lighting reference",
+     "node": "6",
+     "input": "image",
+     "type": "image file",
+     "default": "your_reference.png",
+     "group": "Lighting reference (OPTIONAL)",
+     "key": "Lighting reference"
+    },
+    {
+     "title": "Reference: extra direction (optional)",
+     "node": "11",
+     "input": "value",
+     "type": "text",
+     "default": "",
+     "group": "Lighting reference (OPTIONAL)",
+     "key": "Reference: extra direction (optional)"
+    }
+   ],
+   "seeds": [
+    {
+     "title": "Variant 1",
+     "node": "36",
+     "input": "seed",
+     "default": 101
+    },
+    {
+     "title": "Variant 2",
+     "node": "40",
+     "input": "seed",
+     "default": 102
+    },
+    {
+     "title": "Variant 3",
+     "node": "44",
+     "input": "seed",
+     "default": 103
+    },
+    {
+     "title": "Variant 4",
+     "node": "48",
+     "input": "seed",
+     "default": 104
+    }
+   ],
+   "outputs": [
+    {
+     "title": "Save variant 1",
+     "node": "39",
+     "kind": "image",
+     "filename_prefix": "relight/variant_1"
+    },
+    {
+     "title": "Save variant 2",
+     "node": "43",
+     "kind": "image",
+     "filename_prefix": "relight/variant_2"
+    },
+    {
+     "title": "Save variant 3",
+     "node": "47",
+     "kind": "image",
+     "filename_prefix": "relight/variant_3"
+    },
+    {
+     "title": "Save variant 4",
+     "node": "51",
+     "kind": "image",
+     "filename_prefix": "relight/variant_4"
+    }
+   ],
+   "reports": [
+    {
+     "title": "What the reader wrote",
+     "node": "13"
+    }
+   ]
+  }
+ }
+}

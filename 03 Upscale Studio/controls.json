@@ -1,0 +1,151 @@
+{
+ "workflow": "Upscale Studio",
+ "how": "See AGENTS.md at the repository root. Each key under \"files\" is an API export in this folder.",
+ "files": {
+  "Upscale Studio - image lane (API).json": {
+   "controls": [
+    {
+     "title": "Upscale factor",
+     "node": "3",
+     "input": "value",
+     "type": "float",
+     "default": 2,
+     "group": "1  Controls",
+     "key": "Upscale factor"
+    },
+    {
+     "title": "Seed",
+     "node": "4",
+     "input": "value",
+     "type": "int",
+     "default": 20261223,
+     "group": "1  Controls",
+     "key": "Seed"
+    },
+    {
+     "title": "Source image",
+     "node": "8",
+     "input": "image",
+     "type": "image file",
+     "default": "your_image.png",
+     "group": "I1  Source",
+     "key": "Source image"
+    },
+    {
+     "title": "Cap the long side at (px), image",
+     "node": "9",
+     "input": "value",
+     "type": "int",
+     "default": 4096,
+     "group": "I1  Source",
+     "key": "Cap the long side at (px), image"
+    }
+   ],
+   "seeds": [],
+   "outputs": [
+    {
+     "title": "Save still",
+     "node": "21",
+     "kind": "image",
+     "filename_prefix": "upscale-studio/still"
+    }
+   ],
+   "reports": []
+  },
+  "Upscale Studio - video lane (API).json": {
+   "controls": [
+    {
+     "title": "Upscale factor",
+     "node": "3",
+     "input": "value",
+     "type": "float",
+     "default": 2,
+     "group": "1  Controls",
+     "key": "Upscale factor"
+    },
+    {
+     "title": "Seed",
+     "node": "4",
+     "input": "value",
+     "type": "int",
+     "default": 20261223,
+     "group": "1  Controls",
+     "key": "Seed"
+    },
+    {
+     "title": "Source video",
+     "node": "22",
+     "input": "file",
+     "type": "video file",
+     "default": "your_clip.mp4",
+     "group": "V1  Source",
+     "key": "Source video"
+    },
+    {
+     "title": "Trim the clip?",
+     "node": "23",
+     "input": "value",
+     "type": "bool",
+     "default": false,
+     "group": "V1  Source",
+     "key": "Trim the clip?"
+    },
+    {
+     "title": "Trim: start (seconds)",
+     "node": "24",
+     "input": "value",
+     "type": "float",
+     "default": 0,
+     "group": "V1  Source",
+     "key": "Trim: start (seconds)"
+    },
+    {
+     "title": "Trim: length (seconds)",
+     "node": "25",
+     "input": "value",
+     "type": "float",
+     "default": 4,
+     "group": "V1  Source",
+     "key": "Trim: length (seconds)"
+    },
+    {
+     "title": "Cap the long side at (px), video",
+     "node": "26",
+     "input": "value",
+     "type": "int",
+     "default": 1920,
+     "group": "V1  Source",
+     "key": "Cap the long side at (px), video"
+    },
+    {
+     "title": "Split long clips in time (lower VRAM)",
+     "node": "27",
+     "input": "value",
+     "type": "bool",
+     "default": true,
+     "group": "V1  Source",
+     "key": "Split long clips in time (lower VRAM)"
+    },
+    {
+     "title": "Frame rate multiplier (1 = off)",
+     "node": "28",
+     "input": "value",
+     "type": "int",
+     "default": 1,
+     "group": "V1  Source",
+     "key": "Frame rate multiplier (1 = off)"
+    }
+   ],
+   "seeds": [],
+   "outputs": [
+    {
+     "title": "Save video (ProRes MOV)",
+     "node": "52",
+     "kind": "video",
+     "filename_prefix": "upscale-studio/video"
+    }
+   ],
+   "reports": []
+  }
+ }
+}

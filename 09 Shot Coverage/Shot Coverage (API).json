@@ -1,0 +1,710 @@
+{
+ "2": {
+  "inputs": {
+   "image": "your_image.png"
+  },
+  "class_type": "LoadImage",
+  "_meta": {
+   "title": "Source frame",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "3": {
+  "inputs": {
+   "value": "The person in the source frame stays where they are and carries on with what they are doing."
+  },
+  "class_type": "PrimitiveStringMultiline",
+  "_meta": {
+   "title": "Scene (what is happening)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "4": {
+  "inputs": {
+   "value": 1
+  },
+  "class_type": "PrimitiveFloat",
+  "_meta": {
+   "title": "Megapixels",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "5": {
+  "inputs": {
+   "value": 1
+  },
+  "class_type": "PrimitiveInt",
+  "_meta": {
+   "title": "Base seed",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "6": {
+  "inputs": {
+   "value": 3
+  },
+  "class_type": "PrimitiveInt",
+  "_meta": {
+   "title": "Contact sheet columns",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "7": {
+  "inputs": {
+   "value": "NEXT SHOT - WIDE: a WIDE ESTABLISHING SHOT from across the room. The full environment is visible and the subject is small in the frame."
+  },
+  "class_type": "PrimitiveStringMultiline",
+  "_meta": {
+   "title": "Shot 1: wide",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "8": {
+  "inputs": {
+   "value": "NEXT SHOT - MEDIUM: a MEDIUM SHOT of the main subject from the waist up, mid-action."
+  },
+  "class_type": "PrimitiveStringMultiline",
+  "_meta": {
+   "title": "Shot 2: medium",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "9": {
+  "inputs": {
+   "value": "NEXT SHOT - CLOSE-UP: head and shoulders of the main subject, the face large in the frame."
+  },
+  "class_type": "PrimitiveStringMultiline",
+  "_meta": {
+   "title": "Shot 3: close-up",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "10": {
+  "inputs": {
+   "value": "NEXT SHOT - INSERT: an EXTREME CLOSE-UP of the subject's hands on the most important object. No face in the frame."
+  },
+  "class_type": "PrimitiveStringMultiline",
+  "_meta": {
+   "title": "Shot 4: insert",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "11": {
+  "inputs": {
+   "value": "NEXT SHOT - OVER THE SHOULDER: the camera is behind the main subject, looking past their shoulder at what they see. The subject is seen only from behind."
+  },
+  "class_type": "PrimitiveStringMultiline",
+  "_meta": {
+   "title": "Shot 5: over the shoulder",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "12": {
+  "inputs": {
+   "value": "NEXT SHOT - LOWANGLE: a LOW-ANGLE shot from table height, looking up at the subject."
+  },
+  "class_type": "PrimitiveStringMultiline",
+  "_meta": {
+   "title": "Shot 6: low angle",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "13": {
+  "inputs": {
+   "value": "NEXT SHOT - OVERHEAD: an OVERHEAD BIRD'S-EYE shot looking straight down on the subject and the surface in front of them."
+  },
+  "class_type": "PrimitiveStringMultiline",
+  "_meta": {
+   "title": "Shot 7: overhead",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "14": {
+  "inputs": {
+   "value": "NEXT SHOT - DUTCH: the camera is tilted hard to one side, like a tilted photograph. Vertical lines lean about 20 degrees and the horizon slopes."
+  },
+  "class_type": "PrimitiveStringMultiline",
+  "_meta": {
+   "title": "Shot 8: dutch",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "15": {
+  "inputs": {
+   "value": "NEXT SHOT - PROFILE: the camera has moved 90 degrees to the side of the main subject. A side-on profile view of the subject, from the chest up."
+  },
+  "class_type": "PrimitiveStringMultiline",
+  "_meta": {
+   "title": "Shot 9: profile",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "16": {
+  "inputs": {
+   "inputs.input0": [
+    "7",
+    0
+   ],
+   "inputs.input1": [
+    "8",
+    0
+   ],
+   "inputs.input2": [
+    "9",
+    0
+   ],
+   "inputs.input3": [
+    "10",
+    0
+   ],
+   "inputs.input4": [
+    "11",
+    0
+   ],
+   "inputs.input5": [
+    "12",
+    0
+   ],
+   "inputs.input6": [
+    "13",
+    0
+   ],
+   "inputs.input7": [
+    "14",
+    0
+   ],
+   "inputs.input8": [
+    "15",
+    0
+   ]
+  },
+  "class_type": "CreateList",
+  "_meta": {
+   "title": "Shot list",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "17": {
+  "inputs": {
+   "value": "Advance the action visibly - a new pose, the moment progressed, never a re-render of the previous frame. Same character (face, hair, wardrobe), same location, same props, same lighting and color grade across the whole sequence. Only the people and objects already in the source frame: nobody new, nothing duplicated.\n\nSCENE: "
+  },
+  "class_type": "PrimitiveStringMultiline",
+  "_meta": {
+   "title": "Continuity rules (added to every shot)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "18": {
+  "inputs": {
+   "string_a": [
+    "17",
+    0
+   ],
+   "string_b": [
+    "3",
+    0
+   ],
+   "delimiter": ""
+  },
+  "class_type": "StringConcatenate",
+  "_meta": {
+   "title": "Rules + scene",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "19": {
+  "inputs": {
+   "unet_name": "qwen_image_edit_2511_fp8mixed.safetensors",
+   "weight_dtype": "default"
+  },
+  "class_type": "UNETLoader",
+  "_meta": {
+   "title": "Qwen-Image-Edit 2511 (fp8)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "20": {
+  "inputs": {
+   "clip_name": "qwen_2.5_vl_7b_fp8_scaled.safetensors",
+   "type": "qwen_image",
+   "device": "default"
+  },
+  "class_type": "CLIPLoader",
+  "_meta": {
+   "title": "Text encoder (Qwen 2.5 VL)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "21": {
+  "inputs": {
+   "vae_name": "qwen_image_vae.safetensors"
+  },
+  "class_type": "VAELoader",
+  "_meta": {
+   "title": "Qwen VAE",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "22": {
+  "inputs": {
+   "lora_name": "Qwen-Image-Edit-2511-Lightning-4steps-V1.0-fp32.safetensors",
+   "strength_model": 1,
+   "model": [
+    "19",
+    0
+   ]
+  },
+  "class_type": "LoraLoaderModelOnly",
+  "_meta": {
+   "title": "Lightning 4-step LoRA",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "23": {
+  "inputs": {
+   "lora_name": "qwen-edit-skin.safetensors",
+   "strength_model": 1,
+   "model": [
+    "22",
+    0
+   ]
+  },
+  "class_type": "LoraLoaderModelOnly",
+  "_meta": {
+   "title": "Skin texture LoRA",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "24": {
+  "inputs": {
+   "PowerLoraLoaderHeaderWidget": {
+    "type": "PowerLoraLoaderHeaderWidget"
+   },
+   "\u2795 Add Lora": "",
+   "model": [
+    "23",
+    0
+   ]
+  },
+  "class_type": "Power Lora Loader (rgthree)",
+  "_meta": {
+   "title": "Your LoRAs (optional)",
+   "cnr_id": "rgthree-comfy",
+   "ver": "449c58fcdd612f7733e54c51f6758ead63fa180b"
+  }
+ },
+ "25": {
+  "inputs": {
+   "shift": 3.1,
+   "sampling": "flow",
+   "model": [
+    "24",
+    0
+   ]
+  },
+  "class_type": "ModelSamplingAuraFlow",
+  "_meta": {
+   "title": "Sampling shift 3.1",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "26": {
+  "inputs": {
+   "strength": 1,
+   "pre_cfg": false,
+   "model": [
+    "25",
+    0
+   ]
+  },
+  "class_type": "CFGNorm",
+  "_meta": {
+   "title": "CFG norm",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "27": {
+  "inputs": {
+   "upscale_method": "lanczos",
+   "megapixels": [
+    "4",
+    0
+   ],
+   "resolution_steps": 1,
+   "image": [
+    "2",
+    0
+   ]
+  },
+  "class_type": "ImageScaleToTotalPixels",
+  "_meta": {
+   "title": "Source at working size",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "28": {
+  "inputs": {
+   "pixels": [
+    "27",
+    0
+   ],
+   "vae": [
+    "21",
+    0
+   ]
+  },
+  "class_type": "VAEEncode",
+  "_meta": {
+   "title": "Source to latent",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "29": {
+  "inputs": {
+   "prompt": "",
+   "clip": [
+    "20",
+    0
+   ],
+   "vae": [
+    "21",
+    0
+   ],
+   "image1": [
+    "27",
+    0
+   ]
+  },
+  "class_type": "TextEncodeQwenImageEditPlus",
+  "_meta": {
+   "title": "Negative (empty prompt)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "30": {
+  "inputs": {
+   "reference_latents_method": "index_timestep_zero",
+   "conditioning": [
+    "29",
+    0
+   ]
+  },
+  "class_type": "FluxKontextMultiReferenceLatentMethod",
+  "_meta": {
+   "title": "Reference method (negative)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "31": {
+  "inputs": {
+   "string_a": [
+    "16",
+    0
+   ],
+   "string_b": [
+    "18",
+    0
+   ],
+   "delimiter": " "
+  },
+  "class_type": "StringConcatenate",
+  "_meta": {
+   "title": "Each shot + rules + scene",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "32": {
+  "inputs": {
+   "string_a": [
+    "31",
+    0
+   ],
+   "string_b": [
+    "16",
+    0
+   ],
+   "delimiter": "\n\nFRAME THIS SHOT AS: "
+  },
+  "class_type": "StringConcatenate",
+  "_meta": {
+   "title": "Framing repeated as the last line",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "33": {
+  "inputs": {
+   "prompt": [
+    "32",
+    0
+   ],
+   "clip": [
+    "20",
+    0
+   ],
+   "vae": [
+    "21",
+    0
+   ],
+   "image1": [
+    "27",
+    0
+   ]
+  },
+  "class_type": "TextEncodeQwenImageEditPlus",
+  "_meta": {
+   "title": "Shot brief + source",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "34": {
+  "inputs": {
+   "reference_latents_method": "index_timestep_zero",
+   "conditioning": [
+    "33",
+    0
+   ]
+  },
+  "class_type": "FluxKontextMultiReferenceLatentMethod",
+  "_meta": {
+   "title": "Reference method: Shot brief + source",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "35": {
+  "inputs": {
+   "mode": "List",
+   "cache_iterations": false,
+   "mode.list": [
+    "34",
+    0
+   ]
+  },
+  "class_type": "StartLoop",
+  "_meta": {
+   "title": "Start loop: one pass per shot",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "36": {
+  "inputs": {
+   "expression": "a + b",
+   "values.a": [
+    "5",
+    0
+   ],
+   "values.b": [
+    "35",
+    0
+   ]
+  },
+  "class_type": "ComfyMathExpression",
+  "_meta": {
+   "title": "Seed for this shot",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "37": {
+  "inputs": {
+   "seed": [
+    "36",
+    1
+   ],
+   "steps": 4,
+   "cfg": 1,
+   "sampler_name": "euler",
+   "scheduler": "simple",
+   "denoise": 1,
+   "model": [
+    "26",
+    0
+   ],
+   "positive": [
+    "35",
+    3
+   ],
+   "negative": [
+    "30",
+    0
+   ],
+   "latent_image": [
+    "28",
+    0
+   ]
+  },
+  "class_type": "KSampler",
+  "_meta": {
+   "title": "Sample this shot",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "38": {
+  "inputs": {
+   "samples": [
+    "37",
+    0
+   ],
+   "vae": [
+    "21",
+    0
+   ]
+  },
+  "class_type": "VAEDecode",
+  "_meta": {
+   "title": "Decode",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "39": {
+  "inputs": {
+   "accumulate": true,
+   "output_value": [
+    "38",
+    0
+   ]
+  },
+  "class_type": "EndLoop",
+  "_meta": {
+   "title": "End loop: collect every shot",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "40": {
+  "inputs": {
+   "filename_prefix": "shot-coverage/shot",
+   "images": [
+    "39",
+    0
+   ]
+  },
+  "class_type": "SaveImage",
+  "_meta": {
+   "title": "Save every shot",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "41": {
+  "inputs": {
+   "batch_size": 16,
+   "images": [
+    "39",
+    0
+   ]
+  },
+  "class_type": "RebatchImages",
+  "_meta": {
+   "title": "All shots as one batch",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "42": {
+  "inputs": {
+   "image": [
+    "27",
+    0
+   ]
+  },
+  "class_type": "GetImageSize",
+  "_meta": {
+   "title": "Working size",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "43": {
+  "inputs": {
+   "expression": "round(640 * b / a)",
+   "values.a": [
+    "42",
+    0
+   ],
+   "values.b": [
+    "42",
+    1
+   ]
+  },
+  "class_type": "ComfyMathExpression",
+  "_meta": {
+   "title": "Contact sheet cell height",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "44": {
+  "inputs": {
+   "columns": [
+    "6",
+    0
+   ],
+   "cell_width": 640,
+   "cell_height": [
+    "43",
+    1
+   ],
+   "padding": 8,
+   "images": [
+    "41",
+    0
+   ]
+  },
+  "class_type": "ImageGrid",
+  "_meta": {
+   "title": "Contact sheet",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "45": {
+  "inputs": {
+   "filename_prefix": "shot-coverage/contact_sheet",
+   "images": [
+    "44",
+    0
+   ]
+  },
+  "class_type": "SaveImage",
+  "_meta": {
+   "title": "Save contact sheet",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ }
+}

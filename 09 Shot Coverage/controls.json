@@ -1,0 +1,161 @@
+{
+ "workflow": "Shot Coverage",
+ "how": "See AGENTS.md at the repository root. Each key under \"files\" is an API export in this folder.",
+ "files": {
+  "Shot Coverage (API).json": {
+   "controls": [
+    {
+     "title": "Source frame",
+     "node": "2",
+     "input": "image",
+     "type": "image file",
+     "default": "your_image.png",
+     "group": "1  Inputs",
+     "key": "Source frame"
+    },
+    {
+     "title": "Scene (what is happening)",
+     "node": "3",
+     "input": "value",
+     "type": "text",
+     "default": "The person in the source frame stays where they are and carries on with what they are doing.",
+     "group": "1  Inputs",
+     "key": "Scene (what is happening)"
+    },
+    {
+     "title": "Megapixels",
+     "node": "4",
+     "input": "value",
+     "type": "float",
+     "default": 1,
+     "group": "1  Inputs",
+     "key": "Megapixels"
+    },
+    {
+     "title": "Base seed",
+     "node": "5",
+     "input": "value",
+     "type": "int",
+     "default": 1,
+     "group": "1  Inputs",
+     "key": "Base seed"
+    },
+    {
+     "title": "Contact sheet columns",
+     "node": "6",
+     "input": "value",
+     "type": "int",
+     "default": 3,
+     "group": "1  Inputs",
+     "key": "Contact sheet columns"
+    },
+    {
+     "title": "Shot 1: wide",
+     "node": "7",
+     "input": "value",
+     "type": "text",
+     "default": "NEXT SHOT - WIDE: a WIDE ESTABLISHING SHOT from across the room. The full environment is visible and the subject is small in the frame.",
+     "group": "2  Shot list",
+     "key": "Shot 1: wide"
+    },
+    {
+     "title": "Shot 2: medium",
+     "node": "8",
+     "input": "value",
+     "type": "text",
+     "default": "NEXT SHOT - MEDIUM: a MEDIUM SHOT of the main subject from the waist up, mid-action.",
+     "group": "2  Shot list",
+     "key": "Shot 2: medium"
+    },
+    {
+     "title": "Shot 3: close-up",
+     "node": "9",
+     "input": "value",
+     "type": "text",
+     "default": "NEXT SHOT - CLOSE-UP: head and shoulders of the main subject, the face large in the frame.",
+     "group": "2  Shot list",
+     "key": "Shot 3: close-up"
+    },
+    {
+     "title": "Shot 4: insert",
+     "node": "10",
+     "input": "value",
+     "type": "text",
+     "default": "NEXT SHOT - INSERT: an EXTREME CLOSE-UP of the subject's hands on the most important object. No face in the frame.",
+     "group": "2  Shot list",
+     "key": "Shot 4: insert"
+    },
+    {
+     "title": "Shot 5: over the shoulder",
+     "node": "11",
+     "input": "value",
+     "type": "text",
+     "default": "NEXT SHOT - OVER THE SHOULDER: the camera is behind the main subject, looking past their shoulder at what they see. The subject is seen only from behind.",
+     "group": "2  Shot list",
+     "key": "Shot 5: over the shoulder"
+    },
+    {
+     "title": "Shot 6: low angle",
+     "node": "12",
+     "input": "value",
+     "type": "text",
+     "default": "NEXT SHOT - LOWANGLE: a LOW-ANGLE shot from table height, looking up at the subject.",
+     "group": "2  Shot list",
+     "key": "Shot 6: low angle"
+    },
+    {
+     "title": "Shot 7: overhead",
+     "node": "13",
+     "input": "value",
+     "type": "text",
+     "default": "NEXT SHOT - OVERHEAD: an OVERHEAD BIRD'S-EYE shot looking straight down on the subject and the surface in front of them.",
+     "group": "2  Shot list",
+     "key": "Shot 7: overhead"
+    },
+    {
+     "title": "Shot 8: dutch",
+     "node": "14",
+     "input": "value",
+     "type": "text",
+     "default": "NEXT SHOT - DUTCH: the camera is tilted hard to one side, like a tilted photograph. Vertical lines lean about 20 degrees and the horizon slopes.",
+     "group": "2  Shot list",
+     "key": "Shot 8: dutch"
+    },
+    {
+     "title": "Shot 9: profile",
+     "node": "15",
+     "input": "value",
+     "type": "text",
+     "default": "NEXT SHOT - PROFILE: the camera has moved 90 degrees to the side of the main subject. A side-on profile view of the subject, from the chest up.",
+     "group": "2  Shot list",
+     "key": "Shot 9: profile"
+    },
+    {
+     "title": "Continuity rules (added to every shot)",
+     "node": "17",
+     "input": "value",
+     "type": "text",
+     "default": "Advance the action visibly - a new pose, the moment progressed, never a re-render of the previous frame. Same character (face, hair, wardrobe), same location, same props, same lighting and color grade across the whole sequence. Only the people and objects already in the source frame: nobody new, nothing duplicated.\n\nSCENE: ",
+     "group": "2  Shot list",
+     "key": "Continuity rules (added to every shot)"
+    }
+   ],
+   "seeds": [],
+   "outputs": [
+    {
+     "title": "Save every shot",
+     "node": "40",
+     "kind": "image",
+     "filename_prefix": "shot-coverage/shot"
+    },
+    {
+     "title": "Save contact sheet",
+     "node": "45",
+     "kind": "image",
+     "filename_prefix": "shot-coverage/contact_sheet"
+    }
+   ],
+   "reports": []
+  }
+ }
+}

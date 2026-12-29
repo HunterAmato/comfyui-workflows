@@ -1,0 +1,330 @@
+{
+ "workflow": "Ad Resizer",
+ "how": "See AGENTS.md at the repository root. Each key under \"files\" is an API export in this folder.",
+ "files": {
+  "Ad Resizer - image lane (API).json": {
+   "controls": [
+    {
+     "title": "Source image",
+     "node": "2",
+     "input": "image",
+     "type": "image file",
+     "default": "your_image.png",
+     "group": "A1  Source",
+     "key": "Source image"
+    },
+    {
+     "title": "Target ratio",
+     "node": "10",
+     "input": "choice",
+     "type": "choice",
+     "default": "9:16  vertical",
+     "options": [
+      "9:16  vertical",
+      "16:9  widescreen",
+      "1:1  square",
+      "4:5  portrait",
+      "5:4",
+      "4:3",
+      "3:4",
+      "2:3",
+      "3:2",
+      "21:9  cinema"
+     ],
+     "group": "1  Controls",
+     "key": "Target ratio"
+    },
+    {
+     "title": "Output long side (px)",
+     "node": "11",
+     "input": "value",
+     "type": "int",
+     "default": 1920,
+     "group": "1  Controls",
+     "key": "Output long side (px)"
+    },
+    {
+     "title": "Reframe (hold the shot size)",
+     "node": "12",
+     "input": "value",
+     "type": "bool",
+     "default": true,
+     "group": "1  Controls",
+     "key": "Reframe (hold the shot size)"
+    },
+    {
+     "title": "Crop amount when Reframe is off (0 to 1)",
+     "node": "13",
+     "input": "value",
+     "type": "float",
+     "default": 0.5,
+     "group": "1  Controls",
+     "key": "Crop amount when Reframe is off (0 to 1)"
+    },
+    {
+     "title": "Scene description",
+     "node": "14",
+     "input": "value",
+     "type": "text",
+     "default": "Empty surroundings. The background continues with the same setting, light, colors and depth of field.",
+     "group": "1  Controls",
+     "key": "Scene description"
+    },
+    {
+     "title": "Subject (what to keep in frame)",
+     "node": "15",
+     "input": "value",
+     "type": "text",
+     "default": "person",
+     "group": "1  Controls",
+     "key": "Subject (what to keep in frame)"
+    },
+    {
+     "title": "Detect subject (off = frame on the center)",
+     "node": "16",
+     "input": "value",
+     "type": "bool",
+     "default": true,
+     "group": "1  Controls",
+     "key": "Detect subject (off = frame on the center)"
+    },
+    {
+     "title": "Subject margin (share of the frame it may fill)",
+     "node": "17",
+     "input": "value",
+     "type": "float",
+     "default": 0.9,
+     "group": "1  Controls",
+     "key": "Subject margin (share of the frame it may fill)"
+    },
+    {
+     "title": "Subject focus, top to bottom (0 = top, 0.5 = center)",
+     "node": "18",
+     "input": "value",
+     "type": "float",
+     "default": 0.35,
+     "group": "1  Controls",
+     "key": "Subject focus, top to bottom (0 = top, 0.5 = center)"
+    },
+    {
+     "title": "Stand-in box (used when detection is off)",
+     "node": "25",
+     "input": "x,y,width,height",
+     "type": "box",
+     "default": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "internal": true,
+     "group": "2  Find the subject (SAM 3.1)",
+     "key": "Stand-in box (used when detection is off)"
+    },
+    {
+     "title": "Working long side (px)",
+     "node": "55",
+     "input": "value",
+     "type": "int",
+     "default": 1536,
+     "group": "A1  Source",
+     "key": "Working long side (px)"
+    }
+   ],
+   "seeds": [
+    {
+     "title": "Generate the missing canvas (4 steps)",
+     "node": "71",
+     "input": "seed",
+     "default": 20261223
+    }
+   ],
+   "outputs": [
+    {
+     "title": "Save still",
+     "node": "76",
+     "kind": "image",
+     "filename_prefix": "ad-resizer/still"
+    }
+   ],
+   "reports": []
+  },
+  "Ad Resizer - video lane (API).json": {
+   "controls": [
+    {
+     "title": "Source video",
+     "node": "3",
+     "input": "file",
+     "type": "video file",
+     "default": "your_clip.mp4",
+     "group": "B1  Source and frames",
+     "key": "Source video"
+    },
+    {
+     "title": "Max frames",
+     "node": "4",
+     "input": "value",
+     "type": "int",
+     "default": 49,
+     "group": "B1  Source and frames",
+     "key": "Max frames"
+    },
+    {
+     "title": "Target ratio",
+     "node": "10",
+     "input": "choice",
+     "type": "choice",
+     "default": "9:16  vertical",
+     "options": [
+      "9:16  vertical",
+      "16:9  widescreen",
+      "1:1  square",
+      "4:5  portrait",
+      "5:4",
+      "4:3",
+      "3:4",
+      "2:3",
+      "3:2",
+      "21:9  cinema"
+     ],
+     "group": "1  Controls",
+     "key": "Target ratio"
+    },
+    {
+     "title": "Output long side (px)",
+     "node": "11",
+     "input": "value",
+     "type": "int",
+     "default": 1920,
+     "group": "1  Controls",
+     "key": "Output long side (px)"
+    },
+    {
+     "title": "Reframe (hold the shot size)",
+     "node": "12",
+     "input": "value",
+     "type": "bool",
+     "default": true,
+     "group": "1  Controls",
+     "key": "Reframe (hold the shot size)"
+    },
+    {
+     "title": "Crop amount when Reframe is off (0 to 1)",
+     "node": "13",
+     "input": "value",
+     "type": "float",
+     "default": 0.5,
+     "group": "1  Controls",
+     "key": "Crop amount when Reframe is off (0 to 1)"
+    },
+    {
+     "title": "Scene description",
+     "node": "14",
+     "input": "value",
+     "type": "text",
+     "default": "Empty surroundings. The background continues with the same setting, light, colors and depth of field.",
+     "group": "1  Controls",
+     "key": "Scene description"
+    },
+    {
+     "title": "Subject (what to keep in frame)",
+     "node": "15",
+     "input": "value",
+     "type": "text",
+     "default": "person",
+     "group": "1  Controls",
+     "key": "Subject (what to keep in frame)"
+    },
+    {
+     "title": "Detect subject (off = frame on the center)",
+     "node": "16",
+     "input": "value",
+     "type": "bool",
+     "default": true,
+     "group": "1  Controls",
+     "key": "Detect subject (off = frame on the center)"
+    },
+    {
+     "title": "Subject margin (share of the frame it may fill)",
+     "node": "17",
+     "input": "value",
+     "type": "float",
+     "default": 0.9,
+     "group": "1  Controls",
+     "key": "Subject margin (share of the frame it may fill)"
+    },
+    {
+     "title": "Subject focus, top to bottom (0 = top, 0.5 = center)",
+     "node": "18",
+     "input": "value",
+     "type": "float",
+     "default": 0.35,
+     "group": "1  Controls",
+     "key": "Subject focus, top to bottom (0 = top, 0.5 = center)"
+    },
+    {
+     "title": "Stand-in box (used when detection is off)",
+     "node": "25",
+     "input": "x,y,width,height",
+     "type": "box",
+     "default": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "internal": true,
+     "group": "2  Find the subject (SAM 3.1)",
+     "key": "Stand-in box (used when detection is off)"
+    },
+    {
+     "title": "Processing short side (px)",
+     "node": "77",
+     "input": "value",
+     "type": "int",
+     "default": 768,
+     "group": "B1  Source and frames",
+     "key": "Processing short side (px)"
+    },
+    {
+     "title": "Paint the first frame with Qwen-Image",
+     "node": "78",
+     "input": "value",
+     "type": "bool",
+     "default": true,
+     "group": "B1  Source and frames",
+     "key": "Paint the first frame with Qwen-Image"
+    }
+   ],
+   "seeds": [
+    {
+     "title": "Paint the first frame (4 steps)",
+     "node": "165:118",
+     "input": "seed",
+     "default": 20261223
+    },
+    {
+     "title": "Seed, stage 1",
+     "node": "166:132",
+     "input": "noise_seed",
+     "default": 43
+    },
+    {
+     "title": "Seed, stage 2",
+     "node": "166:147",
+     "input": "noise_seed",
+     "default": 42
+    }
+   ],
+   "outputs": [
+    {
+     "title": "Save video",
+     "node": "164",
+     "kind": "video",
+     "filename_prefix": "ad-resizer/video"
+    }
+   ],
+   "reports": []
+  }
+ }
+}

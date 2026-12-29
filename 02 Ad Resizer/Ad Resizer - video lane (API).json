@@ -1,0 +1,2697 @@
+{
+ "3": {
+  "inputs": {
+   "file": "your_clip.mp4",
+   "video-preview": ""
+  },
+  "class_type": "LoadVideo",
+  "_meta": {
+   "title": "Source video",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "4": {
+  "inputs": {
+   "value": 49
+  },
+  "class_type": "PrimitiveInt",
+  "_meta": {
+   "title": "Max frames",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "5": {
+  "inputs": {
+   "video": [
+    "3",
+    0
+   ]
+  },
+  "class_type": "GetVideoComponents",
+  "_meta": {
+   "title": "Split video",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "6": {
+  "inputs": {
+   "image": [
+    "5",
+    0
+   ]
+  },
+  "class_type": "GetImageSize",
+  "_meta": {
+   "title": "Clip length",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "7": {
+  "inputs": {
+   "expression": "((min(a, b) - 1) // 8) * 8 + 1",
+   "values.a": [
+    "6",
+    2
+   ],
+   "values.b": [
+    "4",
+    0
+   ]
+  },
+  "class_type": "ComfyMathExpression",
+  "_meta": {
+   "title": "Frames to use (8n + 1)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "8": {
+  "inputs": {
+   "batch_index": 0,
+   "length": [
+    "7",
+    1
+   ],
+   "image": [
+    "5",
+    0
+   ]
+  },
+  "class_type": "ImageFromBatch",
+  "_meta": {
+   "title": "Source frames",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "10": {
+  "inputs": {
+   "choice": "9:16  vertical",
+   "index": 0,
+   "option1": "9:16  vertical",
+   "option2": "16:9  widescreen",
+   "option3": "1:1  square",
+   "option4": "4:5  portrait",
+   "option5": "5:4",
+   "option6": "4:3",
+   "option7": "3:4",
+   "option8": "2:3",
+   "option9": "3:2",
+   "option10": "21:9  cinema",
+   "option11": ""
+  },
+  "class_type": "CustomCombo",
+  "_meta": {
+   "title": "Target ratio",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "11": {
+  "inputs": {
+   "value": 1920
+  },
+  "class_type": "PrimitiveInt",
+  "_meta": {
+   "title": "Output long side (px)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "12": {
+  "inputs": {
+   "value": true
+  },
+  "class_type": "PrimitiveBoolean",
+  "_meta": {
+   "title": "Reframe (hold the shot size)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "13": {
+  "inputs": {
+   "value": 0.5
+  },
+  "class_type": "PrimitiveFloat",
+  "_meta": {
+   "title": "Crop amount when Reframe is off (0 to 1)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "14": {
+  "inputs": {
+   "value": "Empty surroundings. The background continues with the same setting, light, colors and depth of field."
+  },
+  "class_type": "PrimitiveStringMultiline",
+  "_meta": {
+   "title": "Scene description",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "15": {
+  "inputs": {
+   "value": "person"
+  },
+  "class_type": "PrimitiveString",
+  "_meta": {
+   "title": "Subject (what to keep in frame)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "16": {
+  "inputs": {
+   "value": true
+  },
+  "class_type": "PrimitiveBoolean",
+  "_meta": {
+   "title": "Detect subject (off = frame on the center)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "17": {
+  "inputs": {
+   "value": 0.9
+  },
+  "class_type": "PrimitiveFloat",
+  "_meta": {
+   "title": "Subject margin (share of the frame it may fill)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "18": {
+  "inputs": {
+   "value": 0.35
+  },
+  "class_type": "PrimitiveFloat",
+  "_meta": {
+   "title": "Subject focus, top to bottom (0 = top, 0.5 = center)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "19": {
+  "inputs": {
+   "any_02": [
+    "8",
+    0
+   ]
+  },
+  "class_type": "Any Switch (rgthree)",
+  "_meta": {
+   "title": "Frames from the live lane",
+   "cnr_id": "rgthree-comfy",
+   "ver": "449c58fcdd612f7733e54c51f6758ead63fa180b"
+  }
+ },
+ "20": {
+  "inputs": {
+   "image": [
+    "19",
+    0
+   ]
+  },
+  "class_type": "GetImageSize",
+  "_meta": {
+   "title": "Source size",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "21": {
+  "inputs": {
+   "batch_index": 0,
+   "length": 1,
+   "image": [
+    "19",
+    0
+   ]
+  },
+  "class_type": "ImageFromBatch",
+  "_meta": {
+   "title": "First frame",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "22": {
+  "inputs": {
+   "ckpt_name": "sam3.1_multiplex_fp16.safetensors"
+  },
+  "class_type": "CheckpointLoaderSimple",
+  "_meta": {
+   "title": "SAM 3.1",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "23": {
+  "inputs": {
+   "text": [
+    "15",
+    0
+   ],
+   "clip": [
+    "22",
+    1
+   ]
+  },
+  "class_type": "CLIPTextEncode",
+  "_meta": {
+   "title": "Subject prompt",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "24": {
+  "inputs": {
+   "threshold": 0.5,
+   "refine_iterations": 2,
+   "individual_masks": false,
+   "model": [
+    "22",
+    0
+   ],
+   "image": [
+    "21",
+    0
+   ],
+   "conditioning": [
+    "23",
+    0
+   ]
+  },
+  "class_type": "SAM3_Detect",
+  "_meta": {
+   "title": "Find the subject",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "25": {
+  "inputs": {
+   "x": 0,
+   "y": 0,
+   "width": 512,
+   "height": 512
+  },
+  "class_type": "PrimitiveBoundingBox",
+  "_meta": {
+   "title": "Stand-in box (used when detection is off)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "26": {
+  "inputs": {
+   "switch": [
+    "16",
+    0
+   ],
+   "on_false": [
+    "25",
+    0
+   ],
+   "on_true": [
+    "24",
+    1
+   ]
+  },
+  "class_type": "ComfySwitchNode",
+  "_meta": {
+   "title": "Detected box, or the stand-in",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "27": {
+  "inputs": {
+   "index": 0,
+   "bboxes": [
+    "26",
+    0
+   ]
+  },
+  "class_type": "BboxToInt",
+  "_meta": {
+   "title": "Subject box",
+   "cnr_id": "comfyui-kjnodes",
+   "ver": "d3cfe21625e5170126ce06fbfcfe1d88108688c3"
+  }
+ },
+ "28": {
+  "inputs": {
+   "expression": "9 / 16 if a == 0 else 16 / 9 if a == 1 else 1 if a == 2 else 4 / 5 if a == 3 else 5 / 4 if a == 4 else 4 / 3 if a == 5 else 3 / 4 if a == 6 else 2 / 3 if a == 7 else 3 / 2 if a == 8 else 21 / 9",
+   "values.a": [
+    "10",
+    1
+   ]
+  },
+  "class_type": "ComfyMathExpression",
+  "_meta": {
+   "title": "Target ratio (width / height)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "29": {
+  "inputs": {
+   "expression": "a if b >= 1 else round(a * b / 2) * 2",
+   "values.a": [
+    "11",
+    0
+   ],
+   "values.b": [
+    "28",
+    0
+   ]
+  },
+  "class_type": "ComfyMathExpression",
+  "_meta": {
+   "title": "Output width",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "30": {
+  "inputs": {
+   "expression": "a if b <= 1 else round(a / b / 2) * 2",
+   "values.a": [
+    "11",
+    0
+   ],
+   "values.b": [
+    "28",
+    0
+   ]
+  },
+  "class_type": "ComfyMathExpression",
+  "_meta": {
+   "title": "Output height",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "31": {
+  "inputs": {
+   "expression": "max(min(c / a, d / b), min(d / b, i * min(c / max(e, 1), d / max(f, 1)) if j else d / b)) if g else min(c / a, d / b) * (max(c / a, d / b) / min(c / a, d / b)) ** h",
+   "values.a": [
+    "20",
+    0
+   ],
+   "values.b": [
+    "20",
+    1
+   ],
+   "values.c": [
+    "29",
+    1
+   ],
+   "values.d": [
+    "30",
+    1
+   ],
+   "values.e": [
+    "27",
+    2
+   ],
+   "values.f": [
+    "27",
+    3
+   ],
+   "values.g": [
+    "12",
+    0
+   ],
+   "values.h": [
+    "13",
+    0
+   ],
+   "values.i": [
+    "17",
+    0
+   ],
+   "values.j": [
+    "16",
+    0
+   ]
+  },
+  "class_type": "ComfyMathExpression",
+  "_meta": {
+   "title": "Scale applied to the source",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "32": {
+  "inputs": {
+   "expression": "max(round(a * b), 1)",
+   "values.a": [
+    "20",
+    0
+   ],
+   "values.b": [
+    "31",
+    0
+   ]
+  },
+  "class_type": "ComfyMathExpression",
+  "_meta": {
+   "title": "Scaled width",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "33": {
+  "inputs": {
+   "expression": "max(round(a * b), 1)",
+   "values.a": [
+    "20",
+    1
+   ],
+   "values.b": [
+    "31",
+    0
+   ]
+  },
+  "class_type": "ComfyMathExpression",
+  "_meta": {
+   "title": "Scaled height",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "34": {
+  "inputs": {
+   "expression": "min(a, b)",
+   "values.a": [
+    "32",
+    1
+   ],
+   "values.b": [
+    "29",
+    1
+   ]
+  },
+  "class_type": "ComfyMathExpression",
+  "_meta": {
+   "title": "Kept width",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "35": {
+  "inputs": {
+   "expression": "min(a, b)",
+   "values.a": [
+    "33",
+    1
+   ],
+   "values.b": [
+    "30",
+    1
+   ]
+  },
+  "class_type": "ComfyMathExpression",
+  "_meta": {
+   "title": "Kept height",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "36": {
+  "inputs": {
+   "expression": "min(max(round((a if j else c / 2) * b - ((a if j else c / 2) / c * d if g else d / 2)), 0), max(e - d, 0))",
+   "values.a": [
+    "27",
+    4
+   ],
+   "values.b": [
+    "31",
+    0
+   ],
+   "values.c": [
+    "20",
+    0
+   ],
+   "values.d": [
+    "29",
+    1
+   ],
+   "values.e": [
+    "32",
+    1
+   ],
+   "values.g": [
+    "12",
+    0
+   ],
+   "values.j": [
+    "16",
+    0
+   ]
+  },
+  "class_type": "ComfyMathExpression",
+  "_meta": {
+   "title": "Crop x",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "37": {
+  "inputs": {
+   "expression": "round(a + b * c)",
+   "values.a": [
+    "27",
+    1
+   ],
+   "values.b": [
+    "27",
+    3
+   ],
+   "values.c": [
+    "18",
+    0
+   ]
+  },
+  "class_type": "ComfyMathExpression",
+  "_meta": {
+   "title": "Subject focus point (y)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "38": {
+  "inputs": {
+   "expression": "min(min(max(round((a if j else c / 2) * b - ((a if j else c / 2) / c * d if g else d / 2)), 0), max(e - d, 0)), max(round(k * b), 0) if j else 10 ** 9)",
+   "values.a": [
+    "37",
+    1
+   ],
+   "values.b": [
+    "31",
+    0
+   ],
+   "values.c": [
+    "20",
+    1
+   ],
+   "values.d": [
+    "30",
+    1
+   ],
+   "values.e": [
+    "33",
+    1
+   ],
+   "values.g": [
+    "12",
+    0
+   ],
+   "values.j": [
+    "16",
+    0
+   ],
+   "values.k": [
+    "27",
+    1
+   ]
+  },
+  "class_type": "ComfyMathExpression",
+  "_meta": {
+   "title": "Crop y",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "39": {
+  "inputs": {
+   "expression": "min(max(round((a if j else c / 2) / c * d - (a if j else c / 2) * b), 0), max(d - e, 0)) if g else max(d - e, 0) // 2",
+   "values.a": [
+    "27",
+    4
+   ],
+   "values.b": [
+    "31",
+    0
+   ],
+   "values.c": [
+    "20",
+    0
+   ],
+   "values.d": [
+    "29",
+    1
+   ],
+   "values.e": [
+    "32",
+    1
+   ],
+   "values.g": [
+    "12",
+    0
+   ],
+   "values.j": [
+    "16",
+    0
+   ]
+  },
+  "class_type": "ComfyMathExpression",
+  "_meta": {
+   "title": "Pad left",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "40": {
+  "inputs": {
+   "expression": "min(max(round((a if j else c / 2) / c * d - (a if j else c / 2) * b), 0), max(d - e, 0)) if g else max(d - e, 0) // 2",
+   "values.a": [
+    "37",
+    1
+   ],
+   "values.b": [
+    "31",
+    0
+   ],
+   "values.c": [
+    "20",
+    1
+   ],
+   "values.d": [
+    "30",
+    1
+   ],
+   "values.e": [
+    "33",
+    1
+   ],
+   "values.g": [
+    "12",
+    0
+   ],
+   "values.j": [
+    "16",
+    0
+   ]
+  },
+  "class_type": "ComfyMathExpression",
+  "_meta": {
+   "title": "Pad top",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "41": {
+  "inputs": {
+   "expression": "a - b - c",
+   "values.a": [
+    "29",
+    1
+   ],
+   "values.b": [
+    "34",
+    1
+   ],
+   "values.c": [
+    "39",
+    1
+   ]
+  },
+  "class_type": "ComfyMathExpression",
+  "_meta": {
+   "title": "Pad right",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "42": {
+  "inputs": {
+   "expression": "a - b - c",
+   "values.a": [
+    "30",
+    1
+   ],
+   "values.b": [
+    "35",
+    1
+   ],
+   "values.c": [
+    "40",
+    1
+   ]
+  },
+  "class_type": "ComfyMathExpression",
+  "_meta": {
+   "title": "Pad bottom",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "43": {
+  "inputs": {
+   "expression": "a + b + c + d > 0",
+   "values.a": [
+    "39",
+    1
+   ],
+   "values.b": [
+    "40",
+    1
+   ],
+   "values.c": [
+    "41",
+    1
+   ],
+   "values.d": [
+    "42",
+    1
+   ]
+  },
+  "class_type": "ComfyMathExpression",
+  "_meta": {
+   "title": "Is there canvas to generate?",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "44": {
+  "inputs": {
+   "resize_type": "scale dimensions",
+   "resize_type.width": [
+    "32",
+    1
+   ],
+   "resize_type.height": [
+    "33",
+    1
+   ],
+   "resize_type.crop": "center",
+   "scale_method": "lanczos",
+   "input": [
+    "19",
+    0
+   ]
+  },
+  "class_type": "ResizeImageMaskNode",
+  "_meta": {
+   "title": "Scale the source",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "45": {
+  "inputs": {
+   "x": [
+    "36",
+    1
+   ],
+   "y": [
+    "38",
+    1
+   ],
+   "width": [
+    "34",
+    1
+   ],
+   "height": [
+    "35",
+    1
+   ]
+  },
+  "class_type": "PrimitiveBoundingBox",
+  "_meta": {
+   "title": "Crop window",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "46": {
+  "inputs": {
+   "crop_region": [
+    "45",
+    0
+   ],
+   "image": [
+    "44",
+    0
+   ]
+  },
+  "class_type": "ImageCropV2",
+  "_meta": {
+   "title": "Crop to what fits",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "47": {
+  "inputs": {
+   "left": [
+    "39",
+    1
+   ],
+   "top": [
+    "40",
+    1
+   ],
+   "right": [
+    "41",
+    1
+   ],
+   "bottom": [
+    "42",
+    1
+   ],
+   "feathering": 0,
+   "image": [
+    "46",
+    0
+   ]
+  },
+  "class_type": "ImagePadForOutpaint",
+  "_meta": {
+   "title": "Pad what is missing",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "48": {
+  "inputs": {
+   "batch_index": 0,
+   "length": 1,
+   "image": [
+    "47",
+    0
+   ]
+  },
+  "class_type": "ImageFromBatch",
+  "_meta": {
+   "title": "First framed frame",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "49": {
+  "inputs": {
+   "images": [
+    "48",
+    0
+   ]
+  },
+  "class_type": "PreviewImage",
+  "_meta": {
+   "title": "Framing preview (gray = to be generated)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "50": {
+  "inputs": {
+   "value": 0,
+   "width": 64,
+   "height": 64
+  },
+  "class_type": "SolidMask",
+  "_meta": {
+   "title": "No painted mask (VIDEO lane)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "51": {
+  "inputs": {
+   "any_02": [
+    "50",
+    0
+   ]
+  },
+  "class_type": "Any Switch (rgthree)",
+  "_meta": {
+   "title": "Painted mask from the IMAGE lane, or none",
+   "cnr_id": "rgthree-comfy",
+   "ver": "449c58fcdd612f7733e54c51f6758ead63fa180b"
+  }
+ },
+ "52": {
+  "inputs": {
+   "resize_type": "scale dimensions",
+   "resize_type.width": [
+    "32",
+    1
+   ],
+   "resize_type.height": [
+    "33",
+    1
+   ],
+   "resize_type.crop": "center",
+   "scale_method": "area",
+   "input": [
+    "51",
+    0
+   ]
+  },
+  "class_type": "ResizeImageMaskNode",
+  "_meta": {
+   "title": "Painted mask, scaled like the source",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "53": {
+  "inputs": {
+   "x": [
+    "36",
+    1
+   ],
+   "y": [
+    "38",
+    1
+   ],
+   "width": [
+    "34",
+    1
+   ],
+   "height": [
+    "35",
+    1
+   ],
+   "mask": [
+    "52",
+    0
+   ]
+  },
+  "class_type": "CropMask",
+  "_meta": {
+   "title": "Painted mask, cropped like the source",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "54": {
+  "inputs": {
+   "x": [
+    "39",
+    1
+   ],
+   "y": [
+    "40",
+    1
+   ],
+   "operation": "add",
+   "destination": [
+    "47",
+    1
+   ],
+   "source": [
+    "53",
+    0
+   ]
+  },
+  "class_type": "MaskComposite",
+  "_meta": {
+   "title": "Fill mask: new canvas + painted areas",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "77": {
+  "inputs": {
+   "value": 768
+  },
+  "class_type": "PrimitiveInt",
+  "_meta": {
+   "title": "Processing short side (px)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "78": {
+  "inputs": {
+   "value": true
+  },
+  "class_type": "PrimitiveBoolean",
+  "_meta": {
+   "title": "Paint the first frame with Qwen-Image",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "79": {
+  "inputs": {
+   "expression": "a / b",
+   "values.a": [
+    "7",
+    1
+   ],
+   "values.b": [
+    "5",
+    2
+   ]
+  },
+  "class_type": "ComfyMathExpression",
+  "_meta": {
+   "title": "Seconds used",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "80": {
+  "inputs": {
+   "start_time": 0,
+   "duration": [
+    "79",
+    0
+   ],
+   "strict_duration": false,
+   "video": [
+    "3",
+    0
+   ]
+  },
+  "class_type": "Video Slice",
+  "_meta": {
+   "title": "Source cut to the same length",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "81": {
+  "inputs": {
+   "video": [
+    "80",
+    0
+   ]
+  },
+  "class_type": "GetVideoComponents",
+  "_meta": {
+   "title": "Audio for the output",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "82": {
+  "inputs": {
+   "ckpt_name": "ltx-2.3-22b-dev-fp8.safetensors"
+  },
+  "class_type": "CheckpointLoaderSimple",
+  "_meta": {
+   "title": "LTX-2.3 dev (fp8)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "83": {
+  "inputs": {
+   "text_encoder": "gemma_3_12B_it_fp4_mixed.safetensors",
+   "ckpt_name": "ltx-2.3-22b-dev-fp8.safetensors",
+   "device": "default"
+  },
+  "class_type": "LTXAVTextEncoderLoader",
+  "_meta": {
+   "title": "Text encoder (Gemma 3 12B)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "84": {
+  "inputs": {
+   "ckpt_name": "ltx-2.3-22b-dev-fp8.safetensors"
+  },
+  "class_type": "LTXVAudioVAELoader",
+  "_meta": {
+   "title": "Audio VAE",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "85": {
+  "inputs": {
+   "lora_name": "ltx_2.3_22b_distilled_1.1_lora_dynamic_fro09_avg_rank_111_bf16.safetensors",
+   "strength_model": 0.5,
+   "model": [
+    "82",
+    0
+   ]
+  },
+  "class_type": "LoraLoaderModelOnly",
+  "_meta": {
+   "title": "Distilled LoRA (0.5)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "86": {
+  "inputs": {
+   "PowerLoraLoaderHeaderWidget": {
+    "type": "PowerLoraLoaderHeaderWidget"
+   },
+   "\u2795 Add Lora": "",
+   "model": [
+    "85",
+    0
+   ]
+  },
+  "class_type": "Power Lora Loader (rgthree)",
+  "_meta": {
+   "title": "Your LoRAs (optional, video)",
+   "cnr_id": "rgthree-comfy",
+   "ver": "449c58fcdd612f7733e54c51f6758ead63fa180b"
+  }
+ },
+ "87": {
+  "inputs": {
+   "lora_name": "ltx-2.3-22b-ic-lora-in-outpainting-0.9.safetensors",
+   "strength_model": 1,
+   "model": [
+    "86",
+    0
+   ]
+  },
+  "class_type": "LTXICLoRALoaderModelOnly",
+  "_meta": {
+   "title": "In/outpainting IC-LoRA",
+   "cnr_id": "ComfyUI-LTXVideo",
+   "ver": "61ee82b23b18b6d7665c665bef47dbc270215f7d"
+  }
+ },
+ "88": {
+  "inputs": {
+   "text": [
+    "14",
+    0
+   ],
+   "clip": [
+    "83",
+    0
+   ]
+  },
+  "class_type": "CLIPTextEncode",
+  "_meta": {
+   "title": "Shot prompt",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "89": {
+  "inputs": {
+   "text": "pc game, console game, video game, cartoon, childish, ugly",
+   "clip": [
+    "83",
+    0
+   ]
+  },
+  "class_type": "CLIPTextEncode",
+  "_meta": {
+   "title": "Negative prompt (LTX)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "90": {
+  "inputs": {
+   "frame_rate": [
+    "5",
+    2
+   ],
+   "positive": [
+    "88",
+    0
+   ],
+   "negative": [
+    "89",
+    0
+   ]
+  },
+  "class_type": "LTXVConditioning",
+  "_meta": {
+   "title": "Frame rate from source",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "91": {
+  "inputs": {
+   "resize_type": "scale shorter dimension",
+   "resize_type.shorter_size": [
+    "77",
+    0
+   ],
+   "scale_method": "lanczos",
+   "input": [
+    "47",
+    0
+   ]
+  },
+  "class_type": "ResizeImageMaskNode",
+  "_meta": {
+   "title": "Short side to processing size",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "92": {
+  "inputs": {
+   "resize_type": "stretch to multiple",
+   "resize_type.multiple": 64,
+   "scale_method": "lanczos",
+   "input": [
+    "91",
+    0
+   ]
+  },
+  "class_type": "ResizeImageMaskNode",
+  "_meta": {
+   "title": "Snap to a multiple of 64",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "93": {
+  "inputs": {
+   "resize_type": "scale by multiplier",
+   "resize_type.multiplier": 0.5,
+   "scale_method": "lanczos",
+   "input": [
+    "92",
+    0
+   ]
+  },
+  "class_type": "ResizeImageMaskNode",
+  "_meta": {
+   "title": "Half size for stage 1",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "94": {
+  "inputs": {
+   "resize_type": "match size",
+   "resize_type.crop": "disabled",
+   "scale_method": "area",
+   "input": [
+    "54",
+    0
+   ],
+   "resize_type.match": [
+    "92",
+    0
+   ]
+  },
+  "class_type": "ResizeImageMaskNode",
+  "_meta": {
+   "title": "Fill mask at full size",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "95": {
+  "inputs": {
+   "value": 0.01,
+   "mask": [
+    "94",
+    0
+   ]
+  },
+  "class_type": "ThresholdMask",
+  "_meta": {
+   "title": "Hard edge",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "96": {
+  "inputs": {
+   "expand": 4,
+   "tapered_corners": false,
+   "mask": [
+    "95",
+    0
+   ]
+  },
+  "class_type": "GrowMask",
+  "_meta": {
+   "title": "Trim the source edge (px)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "97": {
+  "inputs": {
+   "mask": [
+    "96",
+    0
+   ]
+  },
+  "class_type": "MaskToImage",
+  "_meta": {
+   "title": "Fill mask as an image",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "98": {
+  "inputs": {
+   "amount": [
+    "7",
+    1
+   ],
+   "image": [
+    "97",
+    0
+   ]
+  },
+  "class_type": "RepeatImageBatch",
+  "_meta": {
+   "title": "One mask per frame",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "99": {
+  "inputs": {
+   "channel": "red",
+   "image": [
+    "98",
+    0
+   ]
+  },
+  "class_type": "ImageToMask",
+  "_meta": {
+   "title": "Mask for every frame (full)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "100": {
+  "inputs": {
+   "resize_type": "match size",
+   "resize_type.crop": "disabled",
+   "scale_method": "area",
+   "input": [
+    "99",
+    0
+   ],
+   "resize_type.match": [
+    "93",
+    0
+   ]
+  },
+  "class_type": "ResizeImageMaskNode",
+  "_meta": {
+   "title": "Mask for every frame (half)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "101": {
+  "inputs": {
+   "images": [
+    "92",
+    0
+   ],
+   "mask": [
+    "99",
+    0
+   ]
+  },
+  "class_type": "LTXVInpaintPreprocess",
+  "_meta": {
+   "title": "Mark region (full)",
+   "cnr_id": "ComfyUI-LTXVideo",
+   "ver": "61ee82b23b18b6d7665c665bef47dbc270215f7d"
+  }
+ },
+ "102": {
+  "inputs": {
+   "images": [
+    "93",
+    0
+   ],
+   "mask": [
+    "100",
+    0
+   ]
+  },
+  "class_type": "LTXVInpaintPreprocess",
+  "_meta": {
+   "title": "Mark region (half)",
+   "cnr_id": "ComfyUI-LTXVideo",
+   "ver": "61ee82b23b18b6d7665c665bef47dbc270215f7d"
+  }
+ },
+ "156": {
+  "inputs": {
+   "resize_type": "match size",
+   "resize_type.crop": "disabled",
+   "scale_method": "lanczos",
+   "input": [
+    "166:155",
+    0
+   ],
+   "resize_type.match": [
+    "47",
+    0
+   ]
+  },
+  "class_type": "ResizeImageMaskNode",
+  "_meta": {
+   "title": "Result at output size",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "157": {
+  "inputs": {
+   "expression": "round(a * 0.004)",
+   "values.a": [
+    "11",
+    0
+   ]
+  },
+  "class_type": "ComfyMathExpression",
+  "_meta": {
+   "title": "Join: how far inside the source (px)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "158": {
+  "inputs": {
+   "expression": "a / 480",
+   "values.a": [
+    "11",
+    0
+   ]
+  },
+  "class_type": "ComfyMathExpression",
+  "_meta": {
+   "title": "Join: softness (px)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "159": {
+  "inputs": {
+   "expand": [
+    "157",
+    1
+   ],
+   "incremental_expandrate": 0,
+   "tapered_corners": true,
+   "flip_input": false,
+   "blur_radius": [
+    "158",
+    0
+   ],
+   "lerp_alpha": 1,
+   "decay_factor": 1,
+   "fill_holes": false,
+   "mask": [
+    "54",
+    0
+   ]
+  },
+  "class_type": "GrowMaskWithBlur",
+  "_meta": {
+   "title": "Move the join inside the source, and soften it",
+   "cnr_id": "comfyui-kjnodes",
+   "ver": "d3cfe21625e5170126ce06fbfcfe1d88108688c3"
+  }
+ },
+ "160": {
+  "inputs": {
+   "x": 0,
+   "y": 0,
+   "resize_source": false,
+   "destination": [
+    "47",
+    0
+   ],
+   "source": [
+    "156",
+    0
+   ],
+   "mask": [
+    "159",
+    0
+   ]
+  },
+  "class_type": "ImageCompositeMasked",
+  "_meta": {
+   "title": "Source pixels kept, new canvas added (video)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "161": {
+  "inputs": {
+   "method": "wavelet",
+   "source_stats": "per_frame",
+   "strength": 1,
+   "image_target": [
+    "160",
+    0
+   ],
+   "image_ref": [
+    "156",
+    0
+   ]
+  },
+  "class_type": "ColorTransfer",
+  "_meta": {
+   "title": "Source detail, result tone (wavelet)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "162": {
+  "inputs": {
+   "switch": [
+    "43",
+    2
+   ],
+   "on_false": [
+    "47",
+    0
+   ],
+   "on_true": [
+    "161",
+    0
+   ]
+  },
+  "class_type": "ComfySwitchNode",
+  "_meta": {
+   "title": "Pure crop? Then skip the fill",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "163": {
+  "inputs": {
+   "fps": [
+    "5",
+    2
+   ],
+   "bit_depth": "auto",
+   "color_space": "sRGB",
+   "chroma_subsampling": "auto",
+   "codec": "none",
+   "images": [
+    "162",
+    0
+   ],
+   "audio": [
+    "81",
+    1
+   ]
+  },
+  "class_type": "CreateVideo",
+  "_meta": {
+   "title": "Resized video + source audio",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "164": {
+  "inputs": {
+   "filename_prefix": "ad-resizer/video",
+   "format": "auto",
+   "format.codec": "auto",
+   "codec": "auto",
+   "video": [
+    "163",
+    0
+   ]
+  },
+  "class_type": "SaveVideo",
+  "_meta": {
+   "title": "Save video",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "165:103": {
+  "inputs": {
+   "unet_name": "qwen_image_fp8_e4m3fn.safetensors",
+   "weight_dtype": "default"
+  },
+  "class_type": "UNETLoader",
+  "_meta": {
+   "title": "Qwen-Image (fp8), first frame",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "165:104": {
+  "inputs": {
+   "clip_name": "qwen_2.5_vl_7b_fp8_scaled.safetensors",
+   "type": "qwen_image",
+   "device": "default"
+  },
+  "class_type": "CLIPLoader",
+  "_meta": {
+   "title": "Text encoder (Qwen 2.5 VL), first frame",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "165:105": {
+  "inputs": {
+   "vae_name": "qwen_image_vae.safetensors"
+  },
+  "class_type": "VAELoader",
+  "_meta": {
+   "title": "Qwen VAE, first frame",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "165:106": {
+  "inputs": {
+   "control_net_name": "Qwen-Image-InstantX-ControlNet-Inpainting.safetensors"
+  },
+  "class_type": "ControlNetLoader",
+  "_meta": {
+   "title": "Inpainting ControlNet, first frame",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "165:107": {
+  "inputs": {
+   "lora_name": "Qwen-Image-Lightning-4steps-V1.0.safetensors",
+   "strength_model": 1,
+   "model": [
+    "165:103",
+    0
+   ]
+  },
+  "class_type": "LoraLoaderModelOnly",
+  "_meta": {
+   "title": "Lightning 4-step LoRA, first frame",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "165:108": {
+  "inputs": {
+   "PowerLoraLoaderHeaderWidget": {
+    "type": "PowerLoraLoaderHeaderWidget"
+   },
+   "\u2795 Add Lora": "",
+   "model": [
+    "165:107",
+    0
+   ]
+  },
+  "class_type": "Power Lora Loader (rgthree)",
+  "_meta": {
+   "title": "Your LoRAs (optional, first frame)",
+   "cnr_id": "rgthree-comfy",
+   "ver": "449c58fcdd612f7733e54c51f6758ead63fa180b"
+  }
+ },
+ "165:109": {
+  "inputs": {
+   "shift": 3.1,
+   "sampling": "flow",
+   "model": [
+    "165:108",
+    0
+   ]
+  },
+  "class_type": "ModelSamplingAuraFlow",
+  "_meta": {
+   "title": "Sampling shift 3.1, first frame",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "165:110": {
+  "inputs": {
+   "resize_type": "scale longer dimension",
+   "resize_type.longer_size": 1536,
+   "scale_method": "lanczos",
+   "input": [
+    "48",
+    0
+   ]
+  },
+  "class_type": "ResizeImageMaskNode",
+  "_meta": {
+   "title": "First frame at working size",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "165:111": {
+  "inputs": {
+   "resize_type": "stretch to multiple",
+   "resize_type.multiple": 16,
+   "scale_method": "lanczos",
+   "input": [
+    "165:110",
+    0
+   ]
+  },
+  "class_type": "ResizeImageMaskNode",
+  "_meta": {
+   "title": "First frame, multiple of 16",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "165:112": {
+  "inputs": {
+   "resize_type": "match size",
+   "resize_type.crop": "disabled",
+   "scale_method": "area",
+   "input": [
+    "54",
+    0
+   ],
+   "resize_type.match": [
+    "165:111",
+    0
+   ]
+  },
+  "class_type": "ResizeImageMaskNode",
+  "_meta": {
+   "title": "Mask at working size, first frame",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "165:113": {
+  "inputs": {
+   "expand": 20,
+   "incremental_expandrate": 0,
+   "tapered_corners": true,
+   "flip_input": false,
+   "blur_radius": 4,
+   "lerp_alpha": 1,
+   "decay_factor": 1,
+   "fill_holes": false,
+   "mask": [
+    "165:112",
+    0
+   ]
+  },
+  "class_type": "GrowMaskWithBlur",
+  "_meta": {
+   "title": "Grow and soften the mask, first frame",
+   "cnr_id": "comfyui-kjnodes",
+   "ver": "d3cfe21625e5170126ce06fbfcfe1d88108688c3"
+  }
+ },
+ "165:114": {
+  "inputs": {
+   "text": [
+    "14",
+    0
+   ],
+   "clip": [
+    "165:104",
+    0
+   ]
+  },
+  "class_type": "CLIPTextEncode",
+  "_meta": {
+   "title": "Scene prompt (first frame)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "165:115": {
+  "inputs": {
+   "text": " ",
+   "clip": [
+    "165:104",
+    0
+   ]
+  },
+  "class_type": "CLIPTextEncode",
+  "_meta": {
+   "title": "Negative prompt (empty), first frame",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "165:116": {
+  "inputs": {
+   "strength": 1,
+   "start_percent": 0,
+   "end_percent": 1,
+   "positive": [
+    "165:114",
+    0
+   ],
+   "negative": [
+    "165:115",
+    0
+   ],
+   "control_net": [
+    "165:106",
+    0
+   ],
+   "vae": [
+    "165:105",
+    0
+   ],
+   "image": [
+    "165:111",
+    0
+   ],
+   "mask": [
+    "165:113",
+    0
+   ]
+  },
+  "class_type": "ControlNetInpaintingAliMamaApply",
+  "_meta": {
+   "title": "ControlNet: first frame + mask",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "165:117": {
+  "inputs": {
+   "pixels": [
+    "165:111",
+    0
+   ],
+   "vae": [
+    "165:105",
+    0
+   ]
+  },
+  "class_type": "VAEEncode",
+  "_meta": {
+   "title": "First frame to latent",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "165:118": {
+  "inputs": {
+   "seed": 20261223,
+   "steps": 4,
+   "cfg": 1,
+   "sampler_name": "euler",
+   "scheduler": "simple",
+   "denoise": 1,
+   "model": [
+    "165:109",
+    0
+   ],
+   "positive": [
+    "165:116",
+    0
+   ],
+   "negative": [
+    "165:116",
+    1
+   ],
+   "latent_image": [
+    "165:117",
+    0
+   ]
+  },
+  "class_type": "KSampler",
+  "_meta": {
+   "title": "Paint the first frame (4 steps)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "165:119": {
+  "inputs": {
+   "samples": [
+    "165:118",
+    0
+   ],
+   "vae": [
+    "165:105",
+    0
+   ]
+  },
+  "class_type": "VAEDecode",
+  "_meta": {
+   "title": "Decode the first frame",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "165:120": {
+  "inputs": {
+   "resize_type": "match size",
+   "resize_type.crop": "disabled",
+   "scale_method": "lanczos",
+   "input": [
+    "165:119",
+    0
+   ],
+   "resize_type.match": [
+    "48",
+    0
+   ]
+  },
+  "class_type": "ResizeImageMaskNode",
+  "_meta": {
+   "title": "Painted frame at output size",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "165:121": {
+  "inputs": {
+   "resize_type": "match size",
+   "resize_type.crop": "disabled",
+   "scale_method": "bilinear",
+   "input": [
+    "165:113",
+    0
+   ],
+   "resize_type.match": [
+    "48",
+    0
+   ]
+  },
+  "class_type": "ResizeImageMaskNode",
+  "_meta": {
+   "title": "Soft mask at output size, first frame",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "165:122": {
+  "inputs": {
+   "x": 0,
+   "y": 0,
+   "resize_source": false,
+   "destination": [
+    "48",
+    0
+   ],
+   "source": [
+    "165:120",
+    0
+   ],
+   "mask": [
+    "165:121",
+    0
+   ]
+  },
+  "class_type": "ImageCompositeMasked",
+  "_meta": {
+   "title": "Source pixels kept (first frame)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "165:123": {
+  "inputs": {
+   "resize_type": "match size",
+   "resize_type.crop": "disabled",
+   "scale_method": "lanczos",
+   "input": [
+    "165:122",
+    0
+   ],
+   "resize_type.match": [
+    "92",
+    0
+   ]
+  },
+  "class_type": "ResizeImageMaskNode",
+  "_meta": {
+   "title": "Painted frame at full processing size",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "165:124": {
+  "inputs": {
+   "resize_type": "match size",
+   "resize_type.crop": "disabled",
+   "scale_method": "lanczos",
+   "input": [
+    "165:122",
+    0
+   ],
+   "resize_type.match": [
+    "93",
+    0
+   ]
+  },
+  "class_type": "ResizeImageMaskNode",
+  "_meta": {
+   "title": "Painted frame at half size",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "166:125": {
+  "inputs": {
+   "image": [
+    "102",
+    0
+   ]
+  },
+  "class_type": "GetImageSize",
+  "_meta": {
+   "title": "Stage 1 size",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "166:126": {
+  "inputs": {
+   "width": [
+    "166:125",
+    0
+   ],
+   "height": [
+    "166:125",
+    1
+   ],
+   "length": [
+    "166:125",
+    2
+   ],
+   "batch_size": 1
+  },
+  "class_type": "EmptyLTXVLatentVideo",
+  "_meta": {
+   "title": "Empty video latent",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "166:127": {
+  "inputs": {
+   "strength": 0.7,
+   "bypass": false,
+   "vae": [
+    "82",
+    2
+   ],
+   "image": [
+    "165:124",
+    0
+   ],
+   "latent": [
+    "166:126",
+    0
+   ]
+  },
+  "class_type": "LTXVImgToVideoInplace",
+  "_meta": {
+   "title": "Start from the painted first frame",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "166:128": {
+  "inputs": {
+   "switch": [
+    "78",
+    0
+   ],
+   "on_false": [
+    "166:126",
+    0
+   ],
+   "on_true": [
+    "166:127",
+    0
+   ]
+  },
+  "class_type": "ComfySwitchNode",
+  "_meta": {
+   "title": "Painted first frame, or none (stage 1)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "166:129": {
+  "inputs": {
+   "frame_idx": 0,
+   "strength": 1,
+   "latent_downscale_factor": 1,
+   "crop": "disabled",
+   "use_tiled_encode": false,
+   "tile_size": 256,
+   "tile_overlap": 64,
+   "attention_strength": 1,
+   "use_streaming": false,
+   "tile_frames": 97,
+   "positive": [
+    "90",
+    0
+   ],
+   "negative": [
+    "90",
+    1
+   ],
+   "vae": [
+    "82",
+    2
+   ],
+   "latent": [
+    "166:128",
+    0
+   ],
+   "image": [
+    "102",
+    0
+   ]
+  },
+  "class_type": "LTXAddVideoICLoRAGuideAdvanced",
+  "_meta": {
+   "title": "IC-LoRA guide: the marked plate",
+   "cnr_id": "ComfyUI-LTXVideo",
+   "ver": "61ee82b23b18b6d7665c665bef47dbc270215f7d"
+  }
+ },
+ "166:130": {
+  "inputs": {
+   "frames_number": [
+    "166:125",
+    2
+   ],
+   "frame_rate": [
+    "5",
+    2
+   ],
+   "batch_size": 1,
+   "audio_vae": [
+    "84",
+    0
+   ]
+  },
+  "class_type": "LTXVEmptyLatentAudio",
+  "_meta": {
+   "title": "Empty audio latent",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "166:131": {
+  "inputs": {
+   "video_latent": [
+    "166:129",
+    2
+   ],
+   "audio_latent": [
+    "166:130",
+    0
+   ]
+  },
+  "class_type": "LTXVConcatAVLatent",
+  "_meta": {
+   "title": "Join video and audio (1)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "166:132": {
+  "inputs": {
+   "noise_seed": 43
+  },
+  "class_type": "RandomNoise",
+  "_meta": {
+   "title": "Seed, stage 1",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "166:133": {
+  "inputs": {
+   "sampler_name": "euler_ancestral_cfg_pp"
+  },
+  "class_type": "KSamplerSelect",
+  "_meta": {
+   "title": "Sampler, stage 1",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "166:134": {
+  "inputs": {
+   "sigmas": "1.0, 0.99375, 0.9875, 0.98125, 0.975, 0.909375, 0.725, 0.421875, 0.0"
+  },
+  "class_type": "ManualSigmas",
+  "_meta": {
+   "title": "Sigmas, stage 1 (8 steps)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "166:135": {
+  "inputs": {
+   "cfg": 1,
+   "model": [
+    "87",
+    0
+   ],
+   "positive": [
+    "166:129",
+    0
+   ],
+   "negative": [
+    "166:129",
+    1
+   ]
+  },
+  "class_type": "CFGGuider",
+  "_meta": {
+   "title": "Guider, stage 1",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "166:136": {
+  "inputs": {
+   "noise": [
+    "166:132",
+    0
+   ],
+   "guider": [
+    "166:135",
+    0
+   ],
+   "sampler": [
+    "166:133",
+    0
+   ],
+   "sigmas": [
+    "166:134",
+    0
+   ],
+   "latent_image": [
+    "166:131",
+    0
+   ]
+  },
+  "class_type": "SamplerCustomAdvanced",
+  "_meta": {
+   "title": "Sample, stage 1",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "166:137": {
+  "inputs": {
+   "av_latent": [
+    "166:136",
+    1
+   ]
+  },
+  "class_type": "LTXVSeparateAVLatent",
+  "_meta": {
+   "title": "Split video and audio (1)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "166:138": {
+  "inputs": {
+   "positive": [
+    "166:129",
+    0
+   ],
+   "negative": [
+    "166:129",
+    1
+   ],
+   "latent": [
+    "166:137",
+    0
+   ]
+  },
+  "class_type": "LTXVCropGuides",
+  "_meta": {
+   "title": "Remove the guide frames",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "166:139": {
+  "inputs": {
+   "tile_size": 512,
+   "overlap": 64,
+   "temporal_size": 512,
+   "temporal_overlap": 64,
+   "samples": [
+    "166:138",
+    2
+   ],
+   "vae": [
+    "82",
+    2
+   ]
+  },
+  "class_type": "VAEDecodeTiled",
+  "_meta": {
+   "title": "Decode, stage 1 (tiled)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "166:140": {
+  "inputs": {
+   "x": 0,
+   "y": 0,
+   "resize_source": false,
+   "destination": [
+    "93",
+    0
+   ],
+   "source": [
+    "166:139",
+    0
+   ],
+   "mask": [
+    "100",
+    0
+   ]
+  },
+  "class_type": "ImageCompositeMasked",
+  "_meta": {
+   "title": "Source + new canvas (half)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "166:141": {
+  "inputs": {
+   "trim_to_shortest": true,
+   "mask_low_res_dilation": 3,
+   "image_a": [
+    "166:139",
+    0
+   ],
+   "image_b": [
+    "166:140",
+    0
+   ],
+   "mask": [
+    "100",
+    0
+   ]
+  },
+  "class_type": "LTXVLaplacianPyramidBlend",
+  "_meta": {
+   "title": "Blend into the half-size frames",
+   "cnr_id": "ComfyUI-LTXVideo",
+   "ver": "61ee82b23b18b6d7665c665bef47dbc270215f7d"
+  }
+ },
+ "166:142": {
+  "inputs": {
+   "resize_type": "scale by multiplier",
+   "resize_type.multiplier": 2,
+   "scale_method": "lanczos",
+   "input": [
+    "166:141",
+    0
+   ]
+  },
+  "class_type": "ResizeImageMaskNode",
+  "_meta": {
+   "title": "Upscale x2",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "166:143": {
+  "inputs": {
+   "tile_size": 512,
+   "overlap": 64,
+   "temporal_size": 500,
+   "temporal_overlap": 64,
+   "pixels": [
+    "166:142",
+    0
+   ],
+   "vae": [
+    "82",
+    2
+   ]
+  },
+  "class_type": "VAEEncodeTiled",
+  "_meta": {
+   "title": "Encode (tiled)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "166:144": {
+  "inputs": {
+   "strength": 1,
+   "bypass": false,
+   "vae": [
+    "82",
+    2
+   ],
+   "image": [
+    "165:123",
+    0
+   ],
+   "latent": [
+    "166:143",
+    0
+   ]
+  },
+  "class_type": "LTXVImgToVideoInplace",
+  "_meta": {
+   "title": "Hold the painted first frame",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "166:145": {
+  "inputs": {
+   "switch": [
+    "78",
+    0
+   ],
+   "on_false": [
+    "166:143",
+    0
+   ],
+   "on_true": [
+    "166:144",
+    0
+   ]
+  },
+  "class_type": "ComfySwitchNode",
+  "_meta": {
+   "title": "Painted first frame, or none (stage 2)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "166:146": {
+  "inputs": {
+   "video_latent": [
+    "166:145",
+    0
+   ],
+   "audio_latent": [
+    "166:137",
+    1
+   ]
+  },
+  "class_type": "LTXVConcatAVLatent",
+  "_meta": {
+   "title": "Join video and audio (2)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "166:147": {
+  "inputs": {
+   "noise_seed": 42
+  },
+  "class_type": "RandomNoise",
+  "_meta": {
+   "title": "Seed, stage 2",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "166:148": {
+  "inputs": {
+   "sampler_name": "euler_cfg_pp"
+  },
+  "class_type": "KSamplerSelect",
+  "_meta": {
+   "title": "Sampler, stage 2",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "166:149": {
+  "inputs": {
+   "sigmas": "0.7250, 0.4219, 0.0"
+  },
+  "class_type": "ManualSigmas",
+  "_meta": {
+   "title": "Sigmas, stage 2 (2 steps)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "166:150": {
+  "inputs": {
+   "cfg": 1,
+   "model": [
+    "87",
+    0
+   ],
+   "positive": [
+    "166:138",
+    0
+   ],
+   "negative": [
+    "166:138",
+    1
+   ]
+  },
+  "class_type": "CFGGuider",
+  "_meta": {
+   "title": "Guider, stage 2",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "166:151": {
+  "inputs": {
+   "noise": [
+    "166:147",
+    0
+   ],
+   "guider": [
+    "166:150",
+    0
+   ],
+   "sampler": [
+    "166:148",
+    0
+   ],
+   "sigmas": [
+    "166:149",
+    0
+   ],
+   "latent_image": [
+    "166:146",
+    0
+   ]
+  },
+  "class_type": "SamplerCustomAdvanced",
+  "_meta": {
+   "title": "Sample, stage 2",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "166:152": {
+  "inputs": {
+   "av_latent": [
+    "166:151",
+    0
+   ]
+  },
+  "class_type": "LTXVSeparateAVLatent",
+  "_meta": {
+   "title": "Split video and audio (2)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "166:153": {
+  "inputs": {
+   "horizontal_tiles": 2,
+   "vertical_tiles": 2,
+   "overlap": 6,
+   "last_frame_fix": false,
+   "working_device": "auto",
+   "working_dtype": "auto",
+   "vae": [
+    "82",
+    2
+   ],
+   "latents": [
+    "166:152",
+    0
+   ]
+  },
+  "class_type": "LTXVTiledVAEDecode",
+  "_meta": {
+   "title": "Decode, stage 2 (tiled)",
+   "cnr_id": "ComfyUI-LTXVideo",
+   "aux_id": "Lightricks/ComfyUI-LTXVideo",
+   "ver": "61ee82b23b18b6d7665c665bef47dbc270215f7d"
+  }
+ },
+ "166:154": {
+  "inputs": {
+   "x": 0,
+   "y": 0,
+   "resize_source": false,
+   "destination": [
+    "92",
+    0
+   ],
+   "source": [
+    "166:153",
+    0
+   ],
+   "mask": [
+    "99",
+    0
+   ]
+  },
+  "class_type": "ImageCompositeMasked",
+  "_meta": {
+   "title": "Source + new canvas (full)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "166:155": {
+  "inputs": {
+   "trim_to_shortest": true,
+   "mask_low_res_dilation": 2,
+   "image_a": [
+    "166:153",
+    0
+   ],
+   "image_b": [
+    "166:154",
+    0
+   ],
+   "mask": [
+    "99",
+    0
+   ]
+  },
+  "class_type": "LTXVLaplacianPyramidBlend",
+  "_meta": {
+   "title": "Blend into the full-size frames",
+   "cnr_id": "ComfyUI-LTXVideo",
+   "ver": "61ee82b23b18b6d7665c665bef47dbc270215f7d"
+  }
+ }
+}

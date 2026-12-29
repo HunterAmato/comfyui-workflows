@@ -1,0 +1,876 @@
+{
+ "2": {
+  "inputs": {
+   "image": "your_image.png"
+  },
+  "class_type": "LoadImage",
+  "_meta": {
+   "title": "Base image (gets relit)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "3": {
+  "inputs": {
+   "value": "Natural photoreal sunlight from camera left, cinematic color grade, soft long shadows."
+  },
+  "class_type": "PrimitiveStringMultiline",
+  "_meta": {
+   "title": "Relighting task",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "4": {
+  "inputs": {
+   "value": 1
+  },
+  "class_type": "PrimitiveFloat",
+  "_meta": {
+   "title": "Megapixels (0.25 = draft, 1.0 = full)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "6": {
+  "inputs": {
+   "image": "your_reference.png"
+  },
+  "class_type": "LoadImage",
+  "_meta": {
+   "title": "Lighting reference",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "7": {
+  "inputs": {
+   "upscale_method": "lanczos",
+   "megapixels": 0.5,
+   "resolution_steps": 16,
+   "image": [
+    "6",
+    0
+   ]
+  },
+  "class_type": "ImageScaleToTotalPixels",
+  "_meta": {
+   "title": "Reference size (influence knob)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "8": {
+  "inputs": {
+   "blur_radius": 31,
+   "sigma": 10,
+   "image": [
+    "7",
+    0
+   ]
+  },
+  "class_type": "ImageBlur",
+  "_meta": {
+   "title": "Blur the reference (light and color only)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "9": {
+  "inputs": {
+   "clip_name": "qwen3vl_4b_fp8_scaled.safetensors",
+   "type": "stable_diffusion",
+   "device": "default"
+  },
+  "class_type": "CLIPLoader",
+  "_meta": {
+   "title": "Light reader (Qwen3-VL 4B)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "10": {
+  "inputs": {
+   "prompt": "Look only at the LIGHT in this image and fill in this form. Answer with the filled form and nothing else.\nTime: <day, dusk, night or indoors>. Key light: from <direction>, <hard or soft>, <color name>. Second light: from <direction>, <color name>, or none. Ambient: <color name>, <dark, medium or bright>. Contrast: <low, medium or high>.\nUse plain color names such as amber, white, cyan, magenta, deep blue. Do not mention weather, rain, streets, buildings, signs, lamps, surfaces, objects or people.",
+   "max_length": 96,
+   "sampling_mode": "off",
+   "thinking": false,
+   "use_default_template": true,
+   "mtp": "auto",
+   "clip": [
+    "9",
+    0
+   ],
+   "images.image1": [
+    "7",
+    0
+   ]
+  },
+  "class_type": "TextGenerateV2",
+  "_meta": {
+   "title": "Read the reference's light",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "11": {
+  "inputs": {
+   "value": ""
+  },
+  "class_type": "PrimitiveStringMultiline",
+  "_meta": {
+   "title": "Reference: extra direction (optional)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "12": {
+  "inputs": {
+   "string_a": [
+    "10",
+    0
+   ],
+   "string_b": [
+    "11",
+    0
+   ],
+   "delimiter": " "
+  },
+  "class_type": "StringConcatenate",
+  "_meta": {
+   "title": "Brief: what was read + your direction",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "13": {
+  "inputs": {
+   "source": [
+    "12",
+    0
+   ]
+  },
+  "class_type": "PreviewAny",
+  "_meta": {
+   "title": "What the reader wrote",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "14": {
+  "inputs": {
+   "string_a": "You are given two images. The FIRST image is the photograph to edit - its subject, pose, clothing, composition, background and every object must remain completely unchanged. The SECOND image is ONLY a lighting and color-mood reference: borrow its light direction, light quality, shadows, white balance and color grade - NEVER its subject, people, clothing, background or composition. Nothing from the second image may appear in the output. Relight and color-grade the first image accordingly, changing ONLY illumination, shadows, highlights, reflections, white balance and color grade - the same photograph under different lighting.\n\nTASK: ",
+   "string_b": [
+    "12",
+    0
+   ],
+   "delimiter": ""
+  },
+  "class_type": "StringConcatenate",
+  "_meta": {
+   "title": "Task wording: two images",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "15": {
+  "inputs": {
+   "unet_name": "qwen_image_edit_2511_fp8mixed.safetensors",
+   "weight_dtype": "default"
+  },
+  "class_type": "UNETLoader",
+  "_meta": {
+   "title": "Qwen-Image-Edit 2511 (fp8)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "16": {
+  "inputs": {
+   "clip_name": "qwen_2.5_vl_7b_fp8_scaled.safetensors",
+   "type": "qwen_image",
+   "device": "default"
+  },
+  "class_type": "CLIPLoader",
+  "_meta": {
+   "title": "Text encoder (Qwen 2.5 VL)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "17": {
+  "inputs": {
+   "vae_name": "qwen_image_vae.safetensors"
+  },
+  "class_type": "VAELoader",
+  "_meta": {
+   "title": "Qwen VAE",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "18": {
+  "inputs": {
+   "lora_name": "Qwen-Image-Edit-2511-Lightning-4steps-V1.0-fp32.safetensors",
+   "strength_model": 1,
+   "model": [
+    "15",
+    0
+   ]
+  },
+  "class_type": "LoraLoaderModelOnly",
+  "_meta": {
+   "title": "Lightning 4-step LoRA",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "19": {
+  "inputs": {
+   "PowerLoraLoaderHeaderWidget": {
+    "type": "PowerLoraLoaderHeaderWidget"
+   },
+   "\u2795 Add Lora": "",
+   "model": [
+    "18",
+    0
+   ]
+  },
+  "class_type": "Power Lora Loader (rgthree)",
+  "_meta": {
+   "title": "Your LoRAs (optional)",
+   "cnr_id": "rgthree-comfy",
+   "ver": "449c58fcdd612f7733e54c51f6758ead63fa180b"
+  }
+ },
+ "20": {
+  "inputs": {
+   "shift": 3.1,
+   "sampling": "flow",
+   "model": [
+    "19",
+    0
+   ]
+  },
+  "class_type": "ModelSamplingAuraFlow",
+  "_meta": {
+   "title": "Sampling shift 3.1",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "21": {
+  "inputs": {
+   "strength": 1,
+   "pre_cfg": false,
+   "model": [
+    "20",
+    0
+   ]
+  },
+  "class_type": "CFGNorm",
+  "_meta": {
+   "title": "CFG norm",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "22": {
+  "inputs": {
+   "pixels": [
+    "8",
+    0
+   ],
+   "vae": [
+    "17",
+    0
+   ]
+  },
+  "class_type": "VAEEncode",
+  "_meta": {
+   "title": "Lighting reference to latent",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "23": {
+  "inputs": {
+   "upscale_method": "lanczos",
+   "megapixels": [
+    "4",
+    0
+   ],
+   "resolution_steps": 1,
+   "image": [
+    "2",
+    0
+   ]
+  },
+  "class_type": "ImageScaleToTotalPixels",
+  "_meta": {
+   "title": "Base at working size",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "24": {
+  "inputs": {
+   "resize_type": "scale to multiple",
+   "resize_type.multiple": 16,
+   "scale_method": "lanczos",
+   "input": [
+    "23",
+    0
+   ]
+  },
+  "class_type": "ResizeImageMaskNode",
+  "_meta": {
+   "title": "Trim to a multiple of 16 (no stretch)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "25": {
+  "inputs": {
+   "pixels": [
+    "24",
+    0
+   ],
+   "vae": [
+    "17",
+    0
+   ]
+  },
+  "class_type": "VAEEncode",
+  "_meta": {
+   "title": "Base to latent",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "26": {
+  "inputs": {
+   "string_a": "Relight and color-grade this photograph. Its subject, pose, clothing, composition, background and every object must remain completely unchanged. Change ONLY illumination, shadows, highlights, reflections, white balance and color grade - the same photograph under different lighting.\n\nTASK: ",
+   "string_b": [
+    "3",
+    0
+   ],
+   "delimiter": ""
+  },
+  "class_type": "StringConcatenate",
+  "_meta": {
+   "title": "Task wording: text only",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "27": {
+  "inputs": {
+   "any_01": [
+    "14",
+    0
+   ],
+   "any_02": [
+    "26",
+    0
+   ]
+  },
+  "class_type": "Any Switch (rgthree)",
+  "_meta": {
+   "title": "Wording for the live setup",
+   "cnr_id": "rgthree-comfy",
+   "ver": "449c58fcdd612f7733e54c51f6758ead63fa180b"
+  }
+ },
+ "28": {
+  "inputs": {
+   "prompt": [
+    "27",
+    0
+   ],
+   "clip": [
+    "16",
+    0
+   ],
+   "image1": [
+    "24",
+    0
+   ],
+   "image2": [
+    "8",
+    0
+   ]
+  },
+  "class_type": "TextEncodeQwenImageEditPlus",
+  "_meta": {
+   "title": "Task + base + reference",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "29": {
+  "inputs": {
+   "conditioning": [
+    "28",
+    0
+   ],
+   "latent": [
+    "25",
+    0
+   ]
+  },
+  "class_type": "ReferenceLatent",
+  "_meta": {
+   "title": "Same-size reference: the base",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "30": {
+  "inputs": {
+   "conditioning": [
+    "29",
+    0
+   ],
+   "latent": [
+    "22",
+    0
+   ]
+  },
+  "class_type": "ReferenceLatent",
+  "_meta": {
+   "title": "Second reference: the lighting image",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "31": {
+  "inputs": {
+   "any_01": [
+    "30",
+    0
+   ],
+   "any_02": [
+    "29",
+    0
+   ]
+  },
+  "class_type": "Any Switch (rgthree)",
+  "_meta": {
+   "title": "Conditioning for the live setup",
+   "cnr_id": "rgthree-comfy",
+   "ver": "449c58fcdd612f7733e54c51f6758ead63fa180b"
+  }
+ },
+ "32": {
+  "inputs": {
+   "reference_latents_method": "index_timestep_zero",
+   "conditioning": [
+    "31",
+    0
+   ]
+  },
+  "class_type": "FluxKontextMultiReferenceLatentMethod",
+  "_meta": {
+   "title": "Reference method (positive)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "33": {
+  "inputs": {
+   "prompt": "",
+   "clip": [
+    "16",
+    0
+   ],
+   "image1": [
+    "24",
+    0
+   ]
+  },
+  "class_type": "TextEncodeQwenImageEditPlus",
+  "_meta": {
+   "title": "Negative (empty prompt)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "34": {
+  "inputs": {
+   "conditioning": [
+    "33",
+    0
+   ],
+   "latent": [
+    "25",
+    0
+   ]
+  },
+  "class_type": "ReferenceLatent",
+  "_meta": {
+   "title": "Same-size reference (negative)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "35": {
+  "inputs": {
+   "reference_latents_method": "index_timestep_zero",
+   "conditioning": [
+    "34",
+    0
+   ]
+  },
+  "class_type": "FluxKontextMultiReferenceLatentMethod",
+  "_meta": {
+   "title": "Reference method (negative)",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "36": {
+  "inputs": {
+   "seed": 101,
+   "steps": 4,
+   "cfg": 1,
+   "sampler_name": "euler",
+   "scheduler": "simple",
+   "denoise": 1,
+   "model": [
+    "21",
+    0
+   ],
+   "positive": [
+    "32",
+    0
+   ],
+   "negative": [
+    "35",
+    0
+   ],
+   "latent_image": [
+    "25",
+    0
+   ]
+  },
+  "class_type": "KSampler",
+  "_meta": {
+   "title": "Variant 1",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "37": {
+  "inputs": {
+   "samples": [
+    "36",
+    0
+   ],
+   "vae": [
+    "17",
+    0
+   ]
+  },
+  "class_type": "VAEDecode",
+  "_meta": {
+   "title": "Decode 1",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "38": {
+  "inputs": {
+   "rgthree_comparer": {
+    "images": []
+   },
+   "image_a": [
+    "24",
+    0
+   ],
+   "image_b": [
+    "37",
+    0
+   ]
+  },
+  "class_type": "Image Comparer (rgthree)",
+  "_meta": {
+   "title": "Base vs variant 1",
+   "cnr_id": "rgthree-comfy",
+   "ver": "449c58fcdd612f7733e54c51f6758ead63fa180b"
+  }
+ },
+ "39": {
+  "inputs": {
+   "filename_prefix": "relight/variant_1",
+   "images": [
+    "37",
+    0
+   ]
+  },
+  "class_type": "SaveImage",
+  "_meta": {
+   "title": "Save variant 1",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "40": {
+  "inputs": {
+   "seed": 102,
+   "steps": 4,
+   "cfg": 1,
+   "sampler_name": "euler",
+   "scheduler": "simple",
+   "denoise": 1,
+   "model": [
+    "21",
+    0
+   ],
+   "positive": [
+    "32",
+    0
+   ],
+   "negative": [
+    "35",
+    0
+   ],
+   "latent_image": [
+    "25",
+    0
+   ]
+  },
+  "class_type": "KSampler",
+  "_meta": {
+   "title": "Variant 2",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "41": {
+  "inputs": {
+   "samples": [
+    "40",
+    0
+   ],
+   "vae": [
+    "17",
+    0
+   ]
+  },
+  "class_type": "VAEDecode",
+  "_meta": {
+   "title": "Decode 2",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "42": {
+  "inputs": {
+   "rgthree_comparer": {
+    "images": []
+   },
+   "image_a": [
+    "24",
+    0
+   ],
+   "image_b": [
+    "41",
+    0
+   ]
+  },
+  "class_type": "Image Comparer (rgthree)",
+  "_meta": {
+   "title": "Base vs variant 2",
+   "cnr_id": "rgthree-comfy",
+   "ver": "449c58fcdd612f7733e54c51f6758ead63fa180b"
+  }
+ },
+ "43": {
+  "inputs": {
+   "filename_prefix": "relight/variant_2",
+   "images": [
+    "41",
+    0
+   ]
+  },
+  "class_type": "SaveImage",
+  "_meta": {
+   "title": "Save variant 2",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "44": {
+  "inputs": {
+   "seed": 103,
+   "steps": 4,
+   "cfg": 1,
+   "sampler_name": "euler",
+   "scheduler": "simple",
+   "denoise": 1,
+   "model": [
+    "21",
+    0
+   ],
+   "positive": [
+    "32",
+    0
+   ],
+   "negative": [
+    "35",
+    0
+   ],
+   "latent_image": [
+    "25",
+    0
+   ]
+  },
+  "class_type": "KSampler",
+  "_meta": {
+   "title": "Variant 3",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "45": {
+  "inputs": {
+   "samples": [
+    "44",
+    0
+   ],
+   "vae": [
+    "17",
+    0
+   ]
+  },
+  "class_type": "VAEDecode",
+  "_meta": {
+   "title": "Decode 3",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "46": {
+  "inputs": {
+   "rgthree_comparer": {
+    "images": []
+   },
+   "image_a": [
+    "24",
+    0
+   ],
+   "image_b": [
+    "45",
+    0
+   ]
+  },
+  "class_type": "Image Comparer (rgthree)",
+  "_meta": {
+   "title": "Base vs variant 3",
+   "cnr_id": "rgthree-comfy",
+   "ver": "449c58fcdd612f7733e54c51f6758ead63fa180b"
+  }
+ },
+ "47": {
+  "inputs": {
+   "filename_prefix": "relight/variant_3",
+   "images": [
+    "45",
+    0
+   ]
+  },
+  "class_type": "SaveImage",
+  "_meta": {
+   "title": "Save variant 3",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "48": {
+  "inputs": {
+   "seed": 104,
+   "steps": 4,
+   "cfg": 1,
+   "sampler_name": "euler",
+   "scheduler": "simple",
+   "denoise": 1,
+   "model": [
+    "21",
+    0
+   ],
+   "positive": [
+    "32",
+    0
+   ],
+   "negative": [
+    "35",
+    0
+   ],
+   "latent_image": [
+    "25",
+    0
+   ]
+  },
+  "class_type": "KSampler",
+  "_meta": {
+   "title": "Variant 4",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "49": {
+  "inputs": {
+   "samples": [
+    "48",
+    0
+   ],
+   "vae": [
+    "17",
+    0
+   ]
+  },
+  "class_type": "VAEDecode",
+  "_meta": {
+   "title": "Decode 4",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ },
+ "50": {
+  "inputs": {
+   "rgthree_comparer": {
+    "images": []
+   },
+   "image_a": [
+    "24",
+    0
+   ],
+   "image_b": [
+    "49",
+    0
+   ]
+  },
+  "class_type": "Image Comparer (rgthree)",
+  "_meta": {
+   "title": "Base vs variant 4",
+   "cnr_id": "rgthree-comfy",
+   "ver": "449c58fcdd612f7733e54c51f6758ead63fa180b"
+  }
+ },
+ "51": {
+  "inputs": {
+   "filename_prefix": "relight/variant_4",
+   "images": [
+    "49",
+    0
+   ]
+  },
+  "class_type": "SaveImage",
+  "_meta": {
+   "title": "Save variant 4",
+   "cnr_id": "comfy-core",
+   "ver": "0.49.3"
+  }
+ }
+}
